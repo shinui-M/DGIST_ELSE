@@ -216,7 +216,7 @@ section.s{padding:120px 0;border-bottom:1px solid var(--line)}
 .chip:hover{color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ion);color:#fff;border-color:var(--ion)}
 .nlist{list-style:none;border-top:1px solid var(--line)}
-.nlist li{display:grid;grid-template-columns:130px 110px 1fr auto;gap:18px;align-items:center;padding:20px 8px;border-bottom:1px solid var(--line);transition:.25s}
+.nlist li{display:grid;grid-template-columns:130px 110px 1fr;gap:18px;align-items:center;padding:20px 8px;border-bottom:1px solid var(--line);transition:.25s}
 .nlist li:hover{background:rgba(8,127,116,.05);padding-left:18px}
 .nlist .d{font-family:var(--mono);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .nlist .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;padding:4px 8px;text-align:center;border:1px solid var(--line)}
@@ -716,8 +716,7 @@ function renderNews(){
     var d=document.createElement("span");d.className="d";d.textContent=n[0];
     var k=document.createElement("span");k.className="k "+n[1];k.textContent=KIND[n[1]];
     var t=document.createElement("span");t.className="t";t.textContent=n[2];
-    var r=document.createElement("span");r.className="r";r.textContent="1 min read";
-    li.style.animationDelay=(i%8*40)+"ms";li.append(d,k,t,r);nlist.appendChild(li);
+    li.style.animationDelay=(i%8*40)+"ms";li.append(d,k,t);nlist.appendChild(li);
   });
   nmore.hidden=items.length<=shown;
 }
