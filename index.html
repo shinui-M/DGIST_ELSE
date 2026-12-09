@@ -42,7 +42,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 </style>
 <header class="nav">
   <div class="wrap">
-    <div class="brand"><a class="logo" href="#top" aria-label="ELSE 홈"><img src="logo.png" alt="ELSE" height="34"></a><span class="aff"><img class="d" src="dgist.png" alt="DGIST 대구경북과학기술원"><img class="b" src="bk21.png" alt="BK21 FOUR"></span></div>
+    <div class="brand"><a class="logo" href="#top" aria-label="ELSE 홈"><img src="logo.png" alt="ELSE" height="34"></a></div>
     <nav class="menu" aria-label="주 메뉴"><a href="#top">Home</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
@@ -426,7 +426,7 @@ td:last-child{color:var(--ion)}
 footer{padding:36px 0;background:var(--bg2)}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
-<footer><div class="wrap"><span class="mono">© 2019, DGIST ELSE. All Rights Reserved.</span><span class="mono">Electrochemistry Laboratory for Sustainable Energy</span></div></footer>
+<footer><div class="wrap"><div class="faff"><img class="d" src="dgist.png" alt="DGIST 대구경북과학기술원"><img class="b" src="bk21.png" alt="BK21 FOUR"></div><span class="mono">© 2019, DGIST ELSE. All Rights Reserved.</span><span class="mono">Electrochemistry Laboratory for Sustainable Energy</span></div></footer>
 
 <style>
 /* ---- serious academic theme: square corners, hairlines, no shadows or gradients ---- */
@@ -609,7 +609,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .aff{display:flex;align-items:center;gap:14px;padding-left:18px;border-left:1px solid var(--line)}
 .aff img{display:block;width:auto}
 .aff .d{height:34px}.aff .b{height:30px}
-@media(max-width:620px){.aff{display:none}}
+footer .wrap{align-items:center}
+.faff{display:flex;align-items:center;gap:28px;flex-basis:100%;padding-bottom:22px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.faff img{display:block;width:auto;mix-blend-mode:multiply;opacity:.92}
+.faff .d{height:46px}.faff .b{height:40px}
+.faff .d+.b{padding-left:28px;border-left:1px solid var(--line)}
 </style>
 <script>
 /* ---------- data ---------- */
