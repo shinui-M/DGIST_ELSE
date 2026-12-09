@@ -41,6 +41,10 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .menu a:hover{color:var(--ink);background:rgba(8,127,116,.08)}
 </style>
 <style>
+.pg.pgx{opacity:0;transform:translateY(-8px);transition:opacity .17s ease,transform .17s ease}
+.pg.pgi{animation:pgin .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pgin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pg.pgx,.pg.pgi{animation:none;transition:none;opacity:1;transform:none}}
 .mi{position:relative;display:flex}
 .mi .dd{position:absolute;top:100%;left:50%;min-width:176px;padding:8px;margin-top:6px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 44px -22px rgba(10,60,80,.5);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .22s,transform .22s,visibility .22s}
 .mi::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
@@ -1062,12 +1066,20 @@ var PATENTS=(D.patents&&D.patents.length)?D.patents.reduce(function(o,r){(o[r.ca
 (function(){
   var pgs=document.querySelectorAll(".pg"),links=document.querySelectorAll(".menu a");
   var names={};pgs.forEach(function(e){names[e.dataset.pg]=1});
-  function route(){
-    var hp=location.hash.slice(1).split("/"),k=hp[0];if(!names[k])k="top";
+  var cur=null,timer=0,first=true,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function apply(k,hp){
     if(k==="members"){var mt=document.querySelector('#mtabs .tab[data-p="'+(hp[1]||"professor")+'"]');if(mt&&mt.getAttribute("aria-selected")!=="true")mt.click()}
-    pgs.forEach(function(e){e.style.display=e.dataset.pg===k?"":"none"});
+    pgs.forEach(function(e){var on=e.dataset.pg===k;e.style.display=on?"":"none";e.classList.remove("pgx");if(on&&!first&&!reduce){e.classList.remove("pgi");void e.offsetWidth;e.classList.add("pgi")}});
     var kk=(k==="publications"||k==="patents")?"research":k;links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+kk)});
     window.scrollTo(0,0);window.dispatchEvent(new Event("resize"));
+    first=false;cur=k;
+  }
+  function route(){
+    var hp=location.hash.slice(1).split("/"),k=hp[0];if(!names[k])k="top";
+    clearTimeout(timer);
+    if(first||reduce||k===cur){apply(k,hp);return}
+    pgs.forEach(function(e){if(e.dataset.pg===cur)e.classList.add("pgx")});
+    timer=setTimeout(function(){apply(k,hp)},170);
   }
   window.addEventListener("hashchange",route);route();
 })();
