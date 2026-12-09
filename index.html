@@ -911,7 +911,7 @@ function renderGallery(y){
   });
 }
 GKEYS.forEach(function(y,i){
-  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=y;b.setAttribute("aria-pressed",i===0);
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=y.replace(/^(\d{4})–\d{2}(\d{2})$/,function(m,a,b2){return "20"+b2+"–"+a.slice(2)});b.setAttribute("aria-pressed",i===0);
   b.onclick=function(){gt.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});renderGallery(y)};
   gt.appendChild(b);
 });
