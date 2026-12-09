@@ -40,13 +40,22 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .menu a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:8px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
 .menu a:hover{color:var(--ink);background:rgba(8,127,116,.08)}
 </style>
+<style>
+.mi{position:relative;display:flex}
+.mi .dd{position:absolute;top:100%;left:50%;min-width:176px;padding:8px;margin-top:6px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 44px -22px rgba(10,60,80,.5);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .22s,transform .22s,visibility .22s}
+.mi::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px}
+.mi:hover .dd,.mi:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mi .dd a{border-radius:12px;padding:10px 14px}
+@media(min-width:761px){.menu{overflow:visible}}
+@media(max-width:760px){.mi .dd{display:none}.mi:hover .dd,.mi:focus-within .dd{display:none}}
+</style>
 <header class="nav">
   <div class="wrap">
     <div class="brand"><a class="logo" href="#top" aria-label="ELSE 홈"><img src="logo.png" alt="ELSE" height="34"></a></div>
     <nav class="menu" aria-label="주 메뉴"><a href="#top">Home</a>
       <a href="#news">News</a>
-      <a href="#research">Research</a>
-      <a href="#members">Members</a>
+      <div class="mi"><a href="#research">Research</a><div class="dd"><a href="#research">Interests</a><a href="#publications">Publications</a><a href="#patents">Patents</a></div></div>
+      <div class="mi"><a href="#members">Members</a><div class="dd"><a href="#members/professor">Professor</a><a href="#members/students">Students</a><a href="#members/researchers">Researchers</a><a href="#members/alumni">Alumni</a></div></div>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a></nav>
   </div>
@@ -1052,7 +1061,8 @@ var PATENTS={"ir":[["Lithium secondary battery containing capsule for controlled
   var pgs=document.querySelectorAll(".pg"),links=document.querySelectorAll(".menu a");
   var names={};pgs.forEach(function(e){names[e.dataset.pg]=1});
   function route(){
-    var k=location.hash.slice(1);if(!names[k])k="top";
+    var hp=location.hash.slice(1).split("/"),k=hp[0];if(!names[k])k="top";
+    if(k==="members"){var mt=document.querySelector('#mtabs .tab[data-p="'+(hp[1]||"professor")+'"]');if(mt&&mt.getAttribute("aria-selected")!=="true")mt.click()}
     pgs.forEach(function(e){e.style.display=e.dataset.pg===k?"":"none"});
     var kk=(k==="publications"||k==="patents")?"research":k;links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+kk)});
     window.scrollTo(0,0);window.dispatchEvent(new Event("resize"));
