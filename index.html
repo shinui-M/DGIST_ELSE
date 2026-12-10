@@ -671,6 +671,8 @@ footer .wrap{align-items:center}
 .patl .pi{grid-column:2;color:var(--mute);font-size:14px;line-height:1.55}
 .patl .pn{grid-column:2;font-family:var(--mono);font-size:12px;color:var(--ink);opacity:.8;word-break:break-word}
 .patl .st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;white-space:nowrap}
+.pcard .pav.ph{width:84px;height:84px;margin:16px 0 0 22px;padding:0;overflow:hidden;border-radius:50%}
+.pcard .pav.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
 </style>
 <script>
 function __main(){
@@ -698,7 +700,7 @@ var NEWS=(D.news&&D.news.length)?D.news.map(function(r){return[r.date_label,r.ki
 ["2025.04.01","paper","The 100th paper has been published in Nano Trends!"],
 ["2025.03.21","paper","The 99th paper has been published in Batteries!"]
 ];
-var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r.name,r.program,r.email||""]}):[
+var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r.name,r.program,r.email||"",r.photo||""]}):[
 ["Eunyoung Do","M.S. candidate","do1049@dgist.ac.kr"],
 ["Bongwoo Kwon","Integrated M.S. & Ph.D.","kbw990416@dgist.ac.kr"],
 ["Minsoo Park","Combined UG & Grad Program","soo2001a@dgist.ac.kr"],
@@ -709,7 +711,7 @@ var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r
 ["Ghun Kim","Ph.D. candidate","ghun916@dgist.ac.kr"],
 ["Eunjung Jang","Integrated M.S. & Ph.D.","eunjung1021@dgist.ac.kr"],
 ["Dogyun Kim","M.S. candidate","kimdogyun@dgist.ac.kr"],
-["Injun Jung","M.S. candidate","dlswns4335@dgist.ac.kr"],
+["Injun Jung","M.S. candidate","dlswns4335@dgist.ac.kr","photos/injun-jung.jpg"],
 ["Myeongjae Kim","M.S. candidate","kimmy20000@dgist.ac.kr"],
 ["Heeseo Song","M.S. candidate","chorongi08@dgist.ac.kr"],
 ["Seunghyeon Lee","Integrated M.S. & Ph.D.","lsh2003728@dgist.ac.kr"],
@@ -822,7 +824,7 @@ function personCard(s,i){
   var t=TYPES[typeOf(s[1])],c=document.createElement("article");c.className="pcard";
   c.style.setProperty("--c",t.c);c.style.setProperty("--g",t.g);c.style.animationDelay=(i*45)+"ms";
   var bn=document.createElement("div");bn.className="bn";
-  var av=document.createElement("div");av.className="pav";av.textContent=s[0].split(" ").map(function(w){return w[0]}).join("").slice(0,2);
+  var av=document.createElement("div");av.className="pav";if(s[3]){av.className+=" ph";var im=document.createElement("img");im.src=s[3];im.alt=s[0];im.loading="lazy";av.appendChild(im)}else av.textContent=s[0].split(" ").map(function(w){return w[0]}).join("").slice(0,2);
   var bd=document.createElement("div");bd.className="bd";
   var h=document.createElement("h4");h.textContent=s[0];
   var p=document.createElement("span");p.className="pill";p.textContent=s[1];
@@ -844,12 +846,12 @@ function renderStudents(k){
 });
 renderStudents("all");
 
-var RESEARCHERS=(D.researchers&&D.researchers.length)?D.researchers.map(function(r){return{ko:r.name_ko||"",en:r.name_en,role:r.role||"",sub:r.sub||"",mail:r.email||"",items:r.items||[]}}):[
+var RESEARCHERS=(D.researchers&&D.researchers.length)?D.researchers.map(function(r){return{ko:r.name_ko||"",en:r.name_en,role:r.role||"",sub:r.sub||"",mail:r.email||"",photo:r.photo||"",items:r.items||[]}}):[
   {ko:"전지윤",en:"Jiyun Jeon",role:"Researcher",sub:"Integrated M.S. & Ph.D. candidate",mail:"jiyunn1234@dgist.ac.kr",items:["First author · Kinetic Origin and Migration of Sudden-Capacity Fade in Silicon-Based Lithium-Ion Batteries, J. Energy Chem. 2026 (#106)"]},
   {ko:"엄세원",en:"Sewon Eom",role:"Researcher",sub:"",mail:"",items:["Outstanding Researcher Award · ESE Energy Night (2025)","Best Oral Presentation & Excellent Poster · KECS & KCS spring meeting (2025)","Excellent Poster & Best paper award · KSIEC fall meeting (2025)","Co-author · Adv. Energy Mater. 2026 (#108)"]}
 ];
 var rg=document.getElementById("rgrid2");
-RESEARCHERS.forEach(function(r,i){rg.appendChild(personCard([r.en,"Researcher",r.mail],i))});
+RESEARCHERS.forEach(function(r,i){rg.appendChild(personCard([r.en,"Researcher",r.mail,r.photo||""],i))});
 
 var ab=document.getElementById("abody"),ac=document.getElementById("acount"),as=document.getElementById("asearch");
 function renderAlumni(){
