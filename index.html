@@ -688,7 +688,8 @@ footer .wrap{align-items:center}
 body.xmas{--ion:#1b7a50;--spark:#c8283a;--bg:#f6faf7;--bg2:#e8f2ec;--line:rgba(20,100,70,.18)}
 body.xmas .menu a.on,body.xmas .menu a:hover,body.xmas .subnav a.on{background:rgba(27,122,80,.11)}
 body.xmas .chip[aria-pressed="true"]{background:#1b7a50;border-color:#1b7a50;color:#fff}
-body.xmas .hero{background-image:linear-gradient(180deg,rgba(200,40,58,.07),transparent 38%)}
+body.xmas .hero{background-image:linear-gradient(180deg,rgba(200,40,58,.07),transparent 38%),url(hero.jpg);background-position:0 0,70% center;background-size:100% 100%,cover;background-repeat:no-repeat}
+body.xmas .hero::after{background:linear-gradient(to right,rgba(246,250,247,.97) 0%,rgba(246,250,247,.88) 38%,rgba(246,250,247,.1) 85%),linear-gradient(to bottom,transparent 70%,var(--bg))}
 body.xmas .pcard .bn{background:linear-gradient(120deg,#cfeadb,#f7e0e0)}
 body.xmas .pcard:nth-child(2n) .bn{background:linear-gradient(120deg,#f7dede,#d9eee2)}
 .xl{position:fixed;top:0;left:0;right:0;height:26px;z-index:60;pointer-events:none;display:none;overflow:hidden}
