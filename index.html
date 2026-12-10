@@ -684,7 +684,7 @@ footer .wrap{align-items:center}
 .pcard .erow{flex-direction:column;justify-content:center;gap:8px;margin-top:14px}
 .pcard .erow span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;font-size:11.5px;line-height:1.4;color:var(--ink)}
 .pcard .cp{opacity:1;transform:none}
-/* ---- Christmas theme (auto Dec 1 - Jan 6; ?xmas=1 force on, ?xmas=0 off) ---- */
+/* ---- Christmas theme (opt-in only: ?theme=xmas) ---- */
 body.xmas{--ion:#1b7a50;--spark:#c8283a;--bg:#f6faf7;--bg2:#e8f2ec;--line:rgba(20,100,70,.18)}
 body.xmas .menu a.on,body.xmas .menu a:hover,body.xmas .subnav a.on{background:rgba(27,122,80,.11)}
 body.xmas .chip[aria-pressed="true"]{background:#1b7a50;border-color:#1b7a50;color:#fff}
@@ -703,7 +703,7 @@ body.xmas #snow{display:block}
 body.xmas .nav .wrap{margin-top:22px}
 body.xmas .xtag{display:inline-block}
 @media(prefers-reduced-motion:reduce){.xl .bulb{animation:none}}
-/* ---- Spring theme (auto Mar 15 - May 15; ?theme=spring force, ?theme=off none) ---- */
+/* ---- Spring theme (opt-in only: ?theme=spring) ---- */
 body.spring{--ion:#2c8a63;--spark:#e0568a;--bg:#fcf8f9;--bg2:#f8ecf0;--line:rgba(150,70,100,.16)}
 body.spring .menu a.on,body.spring .menu a:hover,body.spring .subnav a.on{background:rgba(224,86,138,.1);color:#b83a6c}
 body.spring .menu a.on{color:#b83a6c}
@@ -1153,7 +1153,7 @@ var PATENTS=(D.patents&&D.patents.length)?D.patents.reduce(function(o,r){(o[r.ca
 <script>
 (function(){
   var q=location.search.match(/[?&]xmas=(\d)/),th=location.search.match(/[?&]theme=(\w+)/),d=new Date(),m=d.getMonth()+1,day=d.getDate();
-  var on=th?th[1]==="xmas":q?q[1]==="1":(m===12||(m===1&&day<=6));
+  var on=th?th[1]==="xmas":q?q[1]==="1":false;
   if(!on)return;
   document.body.classList.add("xmas");
   var xl=document.querySelector(".xl"),W=1200,cols=["#c8283a","#1b7a50","#e8b32c","#2f6fb5"],g='<svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 0 Q 50 22 100 0 T 200 0 T 300 0 T 400 0 T 500 0 T 600 0 T 700 0 T 800 0 T 900 0 T 1000 0 T 1100 0 T 1200 0" fill="none" stroke="#3a5a48" stroke-width="1.4"/>';
@@ -1175,7 +1175,7 @@ var PATENTS=(D.patents&&D.patents.length)?D.patents.reduce(function(o,r){(o[r.ca
 <script>
 (function(){
   var th=location.search.match(/[?&]theme=(\w+)/),d=new Date(),m=d.getMonth()+1,day=d.getDate();
-  var on=th?th[1]==="spring":((m===3&&day>=15)||m===4||(m===5&&day<=15));
+  var on=th?th[1]==="spring":false;
   if(!on)return;
   document.body.classList.add("spring");
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
