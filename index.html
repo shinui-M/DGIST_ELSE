@@ -684,6 +684,24 @@ footer .wrap{align-items:center}
 .pcard .erow{flex-direction:column;justify-content:center;gap:8px;margin-top:14px}
 .pcard .erow span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;font-size:11.5px;line-height:1.4;color:var(--ink)}
 .pcard .cp{opacity:1;transform:none}
+/* ---- Christmas theme (auto Dec 1 - Jan 6; ?xmas=1 force on, ?xmas=0 off) ---- */
+body.xmas{--ion:#1b7a50;--spark:#c8283a;--bg:#f6faf7;--bg2:#e8f2ec;--line:rgba(20,100,70,.18)}
+body.xmas .menu a.on,body.xmas .menu a:hover,body.xmas .subnav a.on{background:rgba(27,122,80,.11)}
+body.xmas .chip[aria-pressed="true"]{background:#1b7a50;border-color:#1b7a50;color:#fff}
+body.xmas .hero{background-image:linear-gradient(180deg,rgba(200,40,58,.07),transparent 38%)}
+body.xmas .pcard .bn{background:linear-gradient(120deg,#cfeadb,#f7e0e0)}
+body.xmas .pcard:nth-child(2n) .bn{background:linear-gradient(120deg,#f7dede,#d9eee2)}
+.xl{position:fixed;top:0;left:0;right:0;height:26px;z-index:60;pointer-events:none;display:none;overflow:hidden}
+body.xmas .xl{display:block}
+.xl svg{width:100%;height:26px;display:block}
+.xl .bulb{animation:xtw 2.4s ease-in-out infinite}
+.xl .bulb:nth-child(3n+2){animation-delay:.8s}.xl .bulb:nth-child(3n){animation-delay:1.6s}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
+#snow{position:fixed;inset:0;z-index:55;pointer-events:none;display:none}
+body.xmas #snow{display:block}
+body.xmas .nav .wrap{margin-top:22px}
+body.xmas .xtag{display:inline-block}
+@media(prefers-reduced-motion:reduce){.xl .bulb{animation:none}}
 /* ---- mobile fixes ---- */
 .menu{overflow-y:hidden}
 @media(max-width:760px){
@@ -1116,6 +1134,28 @@ var PATENTS=(D.patents&&D.patents.length)?D.patents.reduce(function(o,r){(o[r.ca
       .catch(function(){})
       .then(function(){clearTimeout(T);go()});
   }catch(e){clearTimeout(T);go()}
+})();
+</script>
+<div class="xl" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  var q=location.search.match(/[?&]xmas=(\d)/),d=new Date(),m=d.getMonth()+1,day=d.getDate();
+  var on=q?q[1]==="1":(m===12||(m===1&&day<=6));
+  if(!on)return;
+  document.body.classList.add("xmas");
+  var xl=document.querySelector(".xl"),W=1200,cols=["#c8283a","#1b7a50","#e8b32c","#2f6fb5"],g='<svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 0 Q 50 22 100 0 T 200 0 T 300 0 T 400 0 T 500 0 T 600 0 T 700 0 T 800 0 T 900 0 T 1000 0 T 1100 0 T 1200 0" fill="none" stroke="#3a5a48" stroke-width="1.4"/>';
+  for(var i=0;i<12;i++){var x=50+i*100;g+='<circle class="bulb" cx="'+x+'" cy="16" r="4.2" fill="'+cols[i%4]+'"/>'}
+  xl.innerHTML=g+'</svg>';
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=document.getElementById("snow"),x=c.getContext("2d"),w,h,f=[],N=window.innerWidth<700?32:70,dpr=Math.min(devicePixelRatio||1,2),run=true;
+  function rs(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+"px";c.style.height=h+"px";x.setTransform(dpr,0,0,dpr,0,0)}
+  rs();addEventListener("resize",rs);
+  for(var k=0;k<N;k++)f.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.2,v:.35+Math.random()*.8,p:Math.random()*6.28});
+  function t(){if(!run)return;x.clearRect(0,0,w,h);x.fillStyle="rgba(255,255,255,.95)";x.strokeStyle="rgba(120,160,150,.28)";
+    f.forEach(function(o){o.y+=o.v;o.p+=.012;o.x+=Math.sin(o.p)*.35;if(o.y>h+4){o.y=-4;o.x=Math.random()*w}
+      x.beginPath();x.arc(o.x,o.y,o.r,0,6.283);x.fill();x.stroke()});requestAnimationFrame(t)}
+  document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)t()});
+  t();
 })();
 </script>
 </body>
