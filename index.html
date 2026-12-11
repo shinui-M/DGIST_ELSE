@@ -1200,7 +1200,7 @@ function openLb(item){
     n=(k+list.length)%list.length;var my=++seq,next=new Image();next.src=src(n);
     function put(){
       if(my!==seq)return;
-      im.src=next.src;im.alt=list[n][0];cap.textContent=list[n][0]+" · "+list[n][1]+"  ("+(n+1)+" / "+list.length+")";
+      im.src=next.src;im.alt=list[n][0];cap.textContent=list[n][0]+(list[n][1]?" · "+list[n][1]:"")+"  ("+(n+1)+" / "+list.length+")";
       if(dir&&!calm&&im.animate)im.animate([{transform:"translateX("+(dir*70)+"px)",opacity:0},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});
       new Image().src=src(n+1);new Image().src=src(n-1);
     }
