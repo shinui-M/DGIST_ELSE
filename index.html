@@ -326,13 +326,17 @@ td:last-child{color:var(--ion)}
 .mrow .cp{opacity:1;transform:none;border:0;background:none;box-shadow:none;border-radius:0;padding:2px 0;color:var(--mute)}
 .mrow .cp:hover{color:var(--ion);background:none}
 .agrid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.agrid li{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:6px;transition:border-color .25s}
+.agrid li{display:flex;align-items:stretch;overflow:hidden;min-height:136px;background:var(--panel);border:1px solid var(--line);border-radius:6px;transition:border-color .25s}
 .agrid li:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line))}
 .agrid b{font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink)}
 .agrid .now{font-size:13.5px;font-weight:600;color:var(--ion);line-height:1.45}
 .agrid .deg{margin-top:4px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--mute)}
 .agrid .deg span{display:block}
-.agrid .none{grid-column:1/-1;color:var(--mute)}
+.agrid .none{grid-column:1/-1;min-height:0;padding:18px 20px;color:var(--mute)}
+.aph{position:relative;flex:none;width:102px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mute)}
+.aph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.abd{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding:14px 15px;overflow-wrap:anywhere}
+@media(max-width:560px){.aph{width:92px}}
 @media(max-width:960px){.mgrid{grid-template-columns:1fr}.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mside{width:116px}.mph.none{font-size:22px}.mbd{padding:18px 14px 12px}.mbd h4{font-size:17px}.mbd h4 small{display:block;margin:0}.mrole{font-size:10.5px;letter-spacing:.05em}.mem{font-size:11px}.agrid{grid-template-columns:1fr}}
 </style>
@@ -1022,13 +1026,18 @@ RESEARCHERS.forEach(function(r,i){rg.appendChild(personCard([r.en,r.sub||r.role,
 /* 현재 재학생 명단에 있는 사람은 동문 목록에서 제외 */
 ALUMNI=ALUMNI.filter(function(a){return !STUDENTS.some(function(x){return x[0]===a[0]})});
 var ab=document.getElementById("abody"),ac=document.getElementById("acount"),as=document.getElementById("asearch");
+var ALUMNI_PHOTOS={"Seunghoon Yeo": "photos/alumni/seunghoon-yeo.jpg", "Junmin Lee": "photos/alumni/junmin-lee.jpg", "Joonwoo Bae": "photos/alumni/joonwoo-bae.jpg", "Minyoung Lee": "photos/alumni/minyoung-lee.jpg", "Sunha Lee": "photos/alumni/sunha-lee.jpg", "Hwayoung Son": "photos/alumni/hwayoung-son.jpg", "Hyunjin Kim": "photos/alumni/hyunjin-kim.jpg", "Eunyoung Kim": "photos/alumni/eunyoung-kim.jpg", "Sungmo Choi": "photos/alumni/sungmo-choi.jpg", "Jungsoo Son": "photos/alumni/jungsoo-son.jpg", "Yesul Nam": "photos/alumni/yesul-nam.jpg", "BumKoon Lee": "photos/alumni/bumkoon-lee.jpg", "Hyunji Kim": "photos/alumni/hyunji-kim.jpg", "ByungSun Kang": "photos/alumni/byungsun-kang.jpg", "Sungjin Kang": "photos/alumni/sungjin-kang.jpg", "Sunghyo Park": "photos/alumni/sunghyo-park.jpg", "Donghui Kim": "photos/alumni/donghui-kim.jpg", "Sunwook Hwang": "photos/alumni/sunwook-hwang.jpg", "Kyunggu Kim": "photos/alumni/kyunggu-kim.jpg", "Kisung Park": "photos/alumni/kisung-park.jpg", "Hyejin Lee": "photos/alumni/hyejin-lee.jpg", "Yoonseok Ko": "photos/alumni/yoonseok-ko.jpg", "Dohee Park": "photos/alumni/dohee-park.jpg", "Sukhyung Lee": "photos/alumni/sukhyung-lee.jpg", "Minsang Jo": "photos/alumni/minsang-jo.jpg", "Jongwon Park": "photos/alumni/jongwon-park.jpg", "Young-Hwa Choi": "photos/alumni/young-hwa-choi.jpg", "Hyerin Park": "photos/alumni/hyerin-park.jpg", "Bonhyeop Koo": "photos/alumni/bonhyeop-koo.jpg", "SeokBum Kang": "photos/alumni/seokbum-kang.jpg", "Doan Kang": "photos/alumni/doan-kang.jpg", "Yewon Park": "photos/alumni/yewon-park.jpg", "Junsik Kang": "photos/alumni/junsik-kang.jpg", "Haejin Jo": "photos/alumni/haejin-jo.jpg", "Chang-eui Yang": "photos/alumni/chang-eui-yang.jpg", "Cheolhee Han": "photos/alumni/cheolhee-han.jpg", "Jeongho Park": "photos/alumni/jeongho-park.jpg", "Eunyoung Do": "photos/alumni/eunyoung-do.jpg"};
 function renderAlumni(){
   var q=as.value.trim().toLowerCase();ab.textContent="";var n=0;
   ALUMNI.forEach(function(a){
     if(q&&a.join(" ").toLowerCase().indexOf(q)<0)return;n++;
-    var li=el("li");li.appendChild(el("b","",a[0]));
-    if(a[2]&&a[2]!=="—")li.appendChild(el("span","now",a[2]));
-    if(a[1]){var d=el("div","deg");a[1].split(";").forEach(function(x){d.appendChild(el("span","",x.trim()))});li.appendChild(d)}
+    var li=el("li"),ph=el("div","aph"),bd=el("div","abd");
+    if(ALUMNI_PHOTOS[a[0]]){var im=el("img");im.loading="lazy";im.src=ALUMNI_PHOTOS[a[0]];im.alt=a[0];ph.appendChild(im)}
+    else ph.appendChild(el("span","",a[0].split(" ").map(function(w){return w[0]}).join("").slice(0,2)));
+    bd.appendChild(el("b","",a[0]));
+    if(a[2]&&a[2]!=="—")bd.appendChild(el("span","now",a[2]));
+    if(a[1]){var d=el("div","deg");a[1].split(";").forEach(function(x){d.appendChild(el("span","",x.trim()))});bd.appendChild(d)}
+    li.append(ph,bd);
     ab.appendChild(li);
   });
   if(!n)ab.appendChild(el("li","none","검색 결과가 없습니다."));
