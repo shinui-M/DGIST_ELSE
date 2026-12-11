@@ -561,7 +561,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .nlist li.open .nd{grid-template-rows:1fr;visibility:visible}
 @media(max-width:760px){.nlist li{grid-template-columns:minmax(0,1fr) auto 18px}.nlist .t{grid-column:1/-1;order:4}.nlist li.has .x{order:3}.nlist .nd{grid-column:1/-1;order:5}}
 </style>
-<footer><div class="wrap"><div class="faff"><img class="d" src="dgist.png" alt="DGIST 대구경북과학기술원"><img class="b" src="bk21.png" alt="BK21 FOUR"></div><span class="mono">© DGIST ELSE. All Rights Reserved.</span><span class="mono">Electrochemistry Laboratory for Sustainable Energy</span></div></footer>
+<footer><div class="wrap"><div class="faff"><img class="d" src="dgist.png" alt="DGIST 대구경북과학기술원"><img class="b" src="bk21.png" alt="BK21 FOUR"></div><span class="mono">© DGIST ELSE. All Rights Reserved.</span><span class="mono">Electrochemistry Laboratory <br class="mbr fbr">for Sustainable Energy</span></div></footer>
 
 <style>
 /* ---- serious academic theme: square corners, hairlines, no shadows or gradients ---- */
@@ -699,6 +699,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .hero .eyebrow b{color:var(--ion);font-weight:700}
 .hero .eyebrow .w{display:inline}
 .hero .eyebrow .mbr{display:none}
+footer .fbr{display:none}
+@media(max-width:560px){footer .fbr{display:inline}}
 </style>
 <style>
 .hero .welcome{margin:0 0 30px;max-width:520px}
