@@ -936,6 +936,8 @@ var ALUMNI=(D.alumni&&D.alumni.length)?D.alumni.map(function(r){return[r.name,r.
 var GALLERY=(function(){
   var o={};(window.GALLERY_ARCHIVE||[]).forEach(function(r){(o[r[0]]=o[r[0]]||[]).push([r[1],r[2],r[3],r[4]])});
   (D.gallery||[]).filter(function(r){return r.id>59}).reverse().forEach(function(r){(o[r.year_key]=o[r.year_key]||[]).unshift([r.title,r.caption||"","",0])});
+  /* 사진 없는 항목은 갤러리에 표시하지 않음 */
+  Object.keys(o).forEach(function(k){o[k]=o[k].filter(function(g){return g[2]});if(!o[k].length)delete o[k]});
   return o;
 })();
 var KIND={paper:"Paper",award:"Award",welcome:"Welcome",alumni:"Alumni"};
