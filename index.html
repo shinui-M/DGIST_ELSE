@@ -822,11 +822,9 @@ var NEWS=(function(){
   return list.map(function(n,i){return [n,i]}).sort(function(x,y){return order(y[0][0]).localeCompare(order(x[0][0]))||x[1]-y[1]}).map(function(x){return x[0]});
 })();
 var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r.name,r.program,r.email||"",r.photo||"",r.name_ko||"",r.education||""]}):[
-["Jiyun Jeon","Integrated M.S. & Ph.D.","jiyunn1234@dgist.ac.kr","","전지윤","B.S. School of Undergraduate Studies, DGIST (2021)"],
 ["Yaejin Kim","Integrated M.S. & Ph.D.","yjk0307@dgist.ac.kr","","김예진","B.S. Applied Chemical Engineering, KOREATECH (2023)"],
 ["Ghun Kim","Ph.D. candidate","ghun916@dgist.ac.kr","","김건","B.S. Applied Chemical Engineering, KOREATECH (2023)"],
 ["Eunjung Jang","Integrated M.S. & Ph.D.","eunjung1021@dgist.ac.kr","","","B.S. Chemistry, The Catholic University of Korea (2023)"],
-["Eunyoung Do","M.S. candidate","do1049@dgist.ac.kr","","도은영","B.S. Chemical Engineering for Energy, Yeungnam University (2024)"],
 ["Bongwoo Kwon","Integrated M.S. & Ph.D.","kbw990416@dgist.ac.kr","","","B.S. School of Applied Chemical Engineering, Kyungpook National University (2024)"],
 ["Minsoo Park","Combined UG & Grad Program","soo2001a@dgist.ac.kr","","박민수","B.S. School of Undergraduate Studies, DGIST (2026)"],
 ["Yechan Kim","Integrated M.S. & Ph.D.","kyc@dgist.ac.kr","","김예찬","B.S. School of Undergraduate Studies, DGIST (2025)"],
@@ -877,7 +875,7 @@ var ALUMNI=(D.alumni&&D.alumni.length)?D.alumni.map(function(r){return[r.name,r.
 ["Chang-eui Yang","B.S. DGIST 2018; Ph.D. DGIST 2025; postdoc ELSE 2025–2026","LG Energy Solution"],
 ["Cheolhee Han","B.S. DGIST 2019; Ph.D. DGIST 2025; postdoc ELSE 2025–2026","Samsung SDI"],
 ["Jeongho Park","B.S. Chungnam 2024; M.S. DGIST 2026","—"],
-["Eunyoung Do","","—"]
+["Eunyoung Do","B.S. Chemical Engineering for Energy, Yeungnam University 2024","—"]
 ];
 var GALLERY=(D.gallery&&D.gallery.length)?D.gallery.reduce(function(o,r){(o[r.year_key]=o[r.year_key]||[]).push([r.title,r.caption||""]);return o},{}):{
 "2026":[["2026 추계 전기화학회","KECS"],["2026 졸업식","2026.08.14"],["2026 스승의날","Teacher's Day"],["비슬산 참꽃군락지","2026.04.16"],["2026 벚꽃 놀이 in 달창 저수지","Spring"],["2026 춘계 한국전기화학회","KECS"],["2026 졸업식","2026.02.14"]],
@@ -997,7 +995,7 @@ renderStudents("all");
 
 var RESEARCHERS=(D.researchers&&D.researchers.length)?D.researchers.map(function(r){return{ko:r.name_ko||"",en:r.name_en,role:r.role||"",sub:r.sub||"",mail:r.email||"",photo:r.photo||"",edu:r.education||"",items:r.items||[]}}):[
   {ko:"엄세원",en:"Sewon Eom",role:"Researcher",sub:"Postdoctoral researcher",mail:"tpdnjs0417@dgist.ac.kr",edu:"B.S. Applied Chemical Engineering, KOREATECH (2021)\nPh.D. Energy Science and Engineering, DGIST (2026)",items:["Outstanding Researcher Award · ESE Energy Night (2025)","Best Oral Presentation & Excellent Poster · KECS & KCS spring meeting (2025)","Excellent Poster & Best paper award · KSIEC fall meeting (2025)","Co-author · Adv. Energy Mater. 2026 (#108)"]},
-  {ko:"전지윤",en:"Jiyun Jeon",role:"Researcher",sub:"Integrated M.S. & Ph.D. candidate",mail:"jiyunn1234@dgist.ac.kr",edu:"B.S. School of Undergraduate Studies, DGIST (2021)",items:["First author · Kinetic Origin and Migration of Sudden-Capacity Fade in Silicon-Based Lithium-Ion Batteries, J. Energy Chem. 2026 (#106)"]}
+  {ko:"전지윤",en:"Jiyun Jeon",role:"Researcher",sub:"Integrated M.S. & Ph.D. candidate",mail:"jiyunn1234@dgist.ac.kr",edu:"B.S. School of Undergraduate Studies, DGIST (2021)\nPh.D. Energy Science and Engineering, DGIST (2026)",items:["First author · Kinetic Origin and Migration of Sudden-Capacity Fade in Silicon-Based Lithium-Ion Batteries, J. Energy Chem. 2026 (#106)"]}
 ];
 var rg=document.getElementById("rgrid2");
 RESEARCHERS.forEach(function(r,i){rg.appendChild(personCard([r.en,r.sub||r.role,r.mail,r.photo,r.ko,r.edu],i))});
