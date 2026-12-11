@@ -300,6 +300,29 @@ td:last-child{color:var(--ion)}
   </div>
 </section>
 
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.mcard{display:flex;gap:26px;align-items:flex-start;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) backwards;transition:border-color .25s,box-shadow .25s}
+.mcard:hover{border-color:var(--ion);box-shadow:0 22px 44px -30px rgba(10,60,80,.45)}
+.mph{flex:none;width:150px;height:190px;border-radius:12px;overflow:hidden}
+.mph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.mph.none{background:#00a0df;display:grid;place-items:center}
+.mph.none img{width:104px;height:104px;object-fit:contain;background:#fff;border-radius:50%}
+.mbd{flex:1;min-width:0}
+.mtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mtop h4{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.3;color:var(--ink);word-break:keep-all}
+.mmail{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#00a0df;color:#fff;transition:background .2s}
+.mmail:hover,.mmail:focus-visible{background:var(--ion)}
+.mrole{margin-top:4px;font-size:14.5px;color:var(--ink)}
+.mem{margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.medu{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.medu b{display:block;font-size:14px;color:#1b6ec2;margin-bottom:6px}
+.medu ul{list-style:none;display:grid;gap:4px;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.medu li{padding-left:10px;text-indent:-10px}
+.medu li::before{content:"· "}
+@media(max-width:960px){.mgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.mcard{gap:16px;padding:18px}.mph{width:96px;height:124px}.mph.none img{width:70px;height:70px}.mtop h4{font-size:17px}}
+</style>
 <section class="s pg" data-pg="members" id="members">
   <div class="wrap">
     <div class="head"><div><span class="mono idx">Members</span><h2>People of ELSE</h2></div></div>
@@ -344,8 +367,8 @@ td:last-child{color:var(--ion)}
         </div>
       </div>
     </div>
-    <div id="p-students" hidden><div class="filters" id="sfilters" role="group" aria-label="과정"></div><div class="pgrid" id="sgrid"></div></div>
-    <div id="p-researchers" hidden><div class="pgrid" id="rgrid2"></div></div>
+    <div id="p-students" hidden><div class="filters" id="sfilters" role="group" aria-label="과정"></div><div class="mgrid" id="sgrid"></div></div>
+    <div id="p-researchers" hidden><div class="mgrid" id="rgrid2"></div></div>
     <div id="p-alumni" hidden>
       <div class="alum"><input id="asearch" type="search" placeholder="이름, 학교, 현재 소속 검색" aria-label="동문 검색"><span class="mono" id="acount"></span></div>
       <div class="tw"><table><thead><tr><th>Name</th><th>Degree</th><th>Current affiliation</th></tr></thead><tbody id="abody"></tbody></table></div>
@@ -757,21 +780,21 @@ var NEWS=(D.news&&D.news.length)?D.news.map(function(r){return[r.date_label,r.ki
 ["2025.04.01","paper","The 100th paper has been published in Nano Trends!"],
 ["2025.03.21","paper","The 99th paper has been published in Batteries!"]
 ];
-var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r.name,r.program,r.email||"",r.photo||""]}):[
-["Bongwoo Kwon","Integrated M.S. & Ph.D.","kbw990416@dgist.ac.kr"],
-["Minsoo Park","Combined UG & Grad Program","soo2001a@dgist.ac.kr"],
-["Yechan Kim","Integrated M.S. & Ph.D.","kyc@dgist.ac.kr"],
-["Yeongchan Kim","M.S. candidate","kimyc012002@dgist.ac.kr"],
-["Sunah Lee","M.S. candidate","sa5957@dgist.ac.kr"],
-["Yaejin Kim","Integrated M.S. & Ph.D.","yjk0307@dgist.ac.kr"],
-["Ghun Kim","Ph.D. candidate","ghun916@dgist.ac.kr"],
-["Eunjung Jang","Integrated M.S. & Ph.D.","eunjung1021@dgist.ac.kr"],
-["Dogyun Kim","M.S. candidate","kimdogyun@dgist.ac.kr"],
-["Injun Jung","M.S. candidate","dlswns4335@dgist.ac.kr","photos/injun-jung.jpg"],
-["Myeongjae Kim","M.S. candidate","kimmy20000@dgist.ac.kr"],
-["Heeseo Song","M.S. candidate","chorongi08@dgist.ac.kr"],
-["Seunghyeon Lee","Integrated M.S. & Ph.D.","lsh2003728@dgist.ac.kr"],
-["Shinui Moon","M.S. candidate","sumoon@dgist.ac.kr"]
+var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r.name,r.program,r.email||"",r.photo||"",r.name_ko||"",r.education||""]}):[
+["Bongwoo Kwon","Integrated M.S. & Ph.D.","kbw990416@dgist.ac.kr","","","B.S. School of Applied Chemical Engineering, Kyungpook National University (2024)"],
+["Minsoo Park","Combined UG & Grad Program","soo2001a@dgist.ac.kr","","박민수","B.S. School of Undergraduate Studies, DGIST (2026)"],
+["Yechan Kim","Integrated M.S. & Ph.D.","kyc@dgist.ac.kr","","김예찬","B.S. School of Undergraduate Studies, DGIST (2025)"],
+["Yeongchan Kim","M.S. candidate","kimyc012002@dgist.ac.kr","","김영찬","B.S. Applied Chemistry, Kyung Hee University (2025)"],
+["Sunah Lee","M.S. candidate","sa5957@dgist.ac.kr","","이선아","B.S. Chemical Engineering, Inha University (2022)"],
+["Yaejin Kim","Integrated M.S. & Ph.D.","yjk0307@dgist.ac.kr","","김예진","B.S. Applied Chemical Engineering, KOREATECH (2023)"],
+["Ghun Kim","Ph.D. candidate","ghun916@dgist.ac.kr","","김건","B.S. Applied Chemical Engineering, KOREATECH (2023)"],
+["Eunjung Jang","Integrated M.S. & Ph.D.","eunjung1021@dgist.ac.kr","","","B.S. Chemistry, The Catholic University of Korea (2023)"],
+["Dogyun Kim","M.S. candidate","kimdogyun@dgist.ac.kr","","김도균","B.S. School of Materials Science & Engineering, Gyeongsang National University (2022)"],
+["Injun Jung","M.S. candidate","dlswns4335@dgist.ac.kr","photos/injun-jung.jpg","정인준","B.S. School of Undergraduate Studies, DGIST (2025)"],
+["Myeongjae Kim","M.S. candidate","kimmy20000@dgist.ac.kr","","","B.S. School of Undergraduate Studies, DGIST (2026)"],
+["Heeseo Song","M.S. candidate","chorongi08@dgist.ac.kr","","","B.S. Applied Chemical Engineering, KOREATECH (2026)"],
+["Seunghyeon Lee","Integrated M.S. & Ph.D.","lsh2003728@dgist.ac.kr","","","B.S. School of Undergraduate Studies, DGIST (2026)"],
+["Shinui Moon","M.S. candidate","sumoon@dgist.ac.kr","","문신의","B.S. Chemical Engineering for Energy, Yeungnam University (2026)"]
 ];
 var ALUMNI=(D.alumni&&D.alumni.length)?D.alumni.map(function(r){return[r.name,r.degree||"",r.affiliation||""]}):[
 ["Seunghoon Yeo","B.S./M.S. Applied Chemistry, Kumoh 2010/2012","TORAY"],
@@ -877,17 +900,23 @@ function tilt(el,max){
   });
   el.addEventListener("pointerleave",function(){el.style.transform=""});
 }
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
 function personCard(s,i){
-  var t=TYPES[typeOf(s[1])],c=document.createElement("article");c.className="pcard";
-  c.style.setProperty("--c",t.c);c.style.setProperty("--g",t.g);c.style.animationDelay=(i*45)+"ms";
-  var bn=document.createElement("div");bn.className="bn";
-  var av=document.createElement("div");av.className="pav";if(s[3]){av.className+=" ph";var im=document.createElement("img");im.src=s[3];im.alt=s[0];im.loading="lazy";av.appendChild(im)}else av.textContent=s[0].split(" ").map(function(w){return w[0]}).join("").slice(0,2);
-  var bd=document.createElement("div");bd.className="bd";
-  var h=document.createElement("h4");h.textContent=s[0];
-  var p=document.createElement("span");p.className="pill";p.textContent=s[1];
-  bd.append(h,p);
-  if(s[2]){var row=document.createElement("div");row.className="erow";
-  var em=document.createElement("span");em.textContent=s[2];row.append(em,copyBtn(s[2]));bd.appendChild(row)}c.append(bn,av,bd);return c;
+  /* s = [영문이름, 과정, 이메일, 사진, 한글이름, 학력(줄바꿈 또는 ; 구분)] */
+  var c=el("article","mcard");c.style.animationDelay=(i*45)+"ms";
+  var ph=el("div","mph"),im=el("img");
+  if(s[3]){im.src=s[3];im.alt=s[0]}else{ph.className+=" none";im.src="dgist.png";im.alt=""}
+  im.loading="lazy";ph.appendChild(im);
+  var bd=el("div","mbd"),top=el("div","mtop");
+  top.appendChild(el("h4","",s[4]?s[0]+" / "+s[4]:s[0]));
+  if(s[2]){var m=el("a","mmail");m.href="mailto:"+s[2];m.setAttribute("aria-label",s[0]+"에게 메일 보내기");
+    m.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';top.appendChild(m)}
+  bd.append(top,el("div","mrole",s[1]));
+  if(s[2])bd.appendChild(el("div","mem",s[2]));
+  var edu=(s[5]||"").split(/\n|;/).map(function(x){return x.trim()}).filter(Boolean);
+  if(edu.length){var sec=el("div","medu"),ul=el("ul");sec.appendChild(el("b","","학력"));
+    edu.forEach(function(x){ul.appendChild(el("li","",x))});sec.appendChild(ul);bd.appendChild(sec)}
+  c.append(ph,bd);return c;
 }
 var sg=document.getElementById("sgrid"),sf=document.getElementById("sfilters");
 function renderStudents(k){
@@ -903,12 +932,12 @@ function renderStudents(k){
 });
 renderStudents("all");
 
-var RESEARCHERS=(D.researchers&&D.researchers.length)?D.researchers.map(function(r){return{ko:r.name_ko||"",en:r.name_en,role:r.role||"",sub:r.sub||"",mail:r.email||"",photo:r.photo||"",items:r.items||[]}}):[
-  {ko:"전지윤",en:"Jiyun Jeon",role:"Researcher",sub:"Integrated M.S. & Ph.D. candidate",mail:"jiyunn1234@dgist.ac.kr",items:["First author · Kinetic Origin and Migration of Sudden-Capacity Fade in Silicon-Based Lithium-Ion Batteries, J. Energy Chem. 2026 (#106)"]},
-  {ko:"엄세원",en:"Sewon Eom",role:"Researcher",sub:"",mail:"",items:["Outstanding Researcher Award · ESE Energy Night (2025)","Best Oral Presentation & Excellent Poster · KECS & KCS spring meeting (2025)","Excellent Poster & Best paper award · KSIEC fall meeting (2025)","Co-author · Adv. Energy Mater. 2026 (#108)"]}
+var RESEARCHERS=(D.researchers&&D.researchers.length)?D.researchers.map(function(r){return{ko:r.name_ko||"",en:r.name_en,role:r.role||"",sub:r.sub||"",mail:r.email||"",photo:r.photo||"",edu:r.education||"",items:r.items||[]}}):[
+  {ko:"전지윤",en:"Jiyun Jeon",role:"Researcher",sub:"Integrated M.S. & Ph.D. candidate",mail:"jiyunn1234@dgist.ac.kr",edu:"B.S. School of Undergraduate Studies, DGIST (2021)",items:["First author · Kinetic Origin and Migration of Sudden-Capacity Fade in Silicon-Based Lithium-Ion Batteries, J. Energy Chem. 2026 (#106)"]},
+  {ko:"엄세원",en:"Sewon Eom",role:"Researcher",sub:"Postdoctoral researcher",mail:"tpdnjs0417@dgist.ac.kr",edu:"B.S. Applied Chemical Engineering, KOREATECH (2021)\nPh.D. Energy Science and Engineering, DGIST (2026)",items:["Outstanding Researcher Award · ESE Energy Night (2025)","Best Oral Presentation & Excellent Poster · KECS & KCS spring meeting (2025)","Excellent Poster & Best paper award · KSIEC fall meeting (2025)","Co-author · Adv. Energy Mater. 2026 (#108)"]}
 ];
 var rg=document.getElementById("rgrid2");
-RESEARCHERS.forEach(function(r,i){rg.appendChild(personCard([r.en,"Researcher",r.mail,r.photo||""],i))});
+RESEARCHERS.forEach(function(r,i){rg.appendChild(personCard([r.en,r.sub||r.role,r.mail,r.photo,r.ko,r.edu],i))});
 
 var ab=document.getElementById("abody"),ac=document.getElementById("acount"),as=document.getElementById("asearch");
 function renderAlumni(){
