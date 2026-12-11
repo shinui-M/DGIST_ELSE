@@ -1248,7 +1248,7 @@ renderGallery(GKEYS[0]);
   });
   function go(n){cur=(n+all.length)%all.length;sl.style.transform="translateX("+(-cur*100)+"%)";
     Array.prototype.forEach.call(dt.children,function(k,i){k.setAttribute("aria-current",i===cur)})}
-  function start(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},4000)}
+  function start(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},6000)}
   go(0);start();
 })();
 
