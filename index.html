@@ -839,7 +839,7 @@ body.spring #petals{display:block}
 .hero{--veil:242,249,251}
 body.xmas .hero{--veil:246,250,247}
 body.spring .hero{--veil:253,247,249}
-.hero::after,body.xmas .hero::after,body.spring .hero::after{background:linear-gradient(to right,rgb(var(--veil)) 28%,rgba(var(--veil),.8) 40%,rgba(var(--veil),0) 62%),linear-gradient(to bottom,transparent 82%,var(--bg))}
+.hero::after,body.xmas .hero::after,body.spring .hero::after{background:linear-gradient(to right,rgb(var(--veil)) 27%,rgba(var(--veil),.6) 37%,rgba(var(--veil),0) 48%),linear-gradient(to bottom,transparent 82%,var(--bg))}
 .hero .gdots{right:26px;bottom:26px}
 /* 창을 반으로 줄여도 PC와 같은 구도: 글씨·로고를 너비에 맞춰 축소 */
 @media(max-width:1250px){
@@ -859,7 +859,7 @@ body.spring .hero{--veil:253,247,249}
 @media(max-width:560px){
 .hero,body.xmas .hero,body.spring .hero{min-height:0;padding:78px 0 30px}
 .hbg{left:20%}
-.hero::after,body.xmas .hero::after,body.spring .hero::after{background:linear-gradient(to right,rgba(var(--veil),.96) 25%,rgba(var(--veil),.82) 52%,rgba(var(--veil),.1) 80%),linear-gradient(to bottom,transparent 85%,var(--bg))}
+.hero::after,body.xmas .hero::after,body.spring .hero::after{background:linear-gradient(to right,rgba(var(--veil),.92) 18%,rgba(var(--veil),.65) 48%,rgba(var(--veil),0) 74%),linear-gradient(to bottom,transparent 85%,var(--bg))}
 .hlogo img{width:42vw}
 .hero .eyebrow{font-size:10px;line-height:1.4;max-width:58vw;margin:4px 0 12px}
 .hero .welcome{max-width:56vw;margin-bottom:14px}
@@ -872,9 +872,12 @@ body.spring .hero{--veil:253,247,249}
 .hero .gdots button[aria-current="true"]{width:16px}
 }
 /* 홈 사진의 위·왼쪽 경계를 부드럽게 */
-.hbg{--fl:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 9%,#000 24%);--ft:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 55px,#000 140px);
+.hbg{--fl:linear-gradient(to right,transparent 0,#000 10%);--ft:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 35px,#000 80px);
 -webkit-mask-image:var(--fl),var(--ft);mask-image:var(--fl),var(--ft);-webkit-mask-composite:source-in;mask-composite:intersect}
-@media(max-width:560px){.hbg{--ft:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.4) 40px,#000 105px);--fl:linear-gradient(to right,transparent 0,rgba(0,0,0,.4) 12%,#000 34%)}}
+@media(max-width:560px){.hbg{--ft:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 28px,#000 65px);--fl:linear-gradient(to right,transparent 0,#000 16%)}}
+.hero h1,.hero h2,.hero h3,.hero p{text-shadow:0 0 8px rgb(var(--veil)),0 0 16px rgb(var(--veil))}
+.hero .welcome p{color:#2c3e47}
+.hero .welcome b{text-shadow:0 0 8px rgb(var(--veil)),0 0 16px rgb(var(--veil))}
 /* 좌우 흔들림 방지: 가로 이동·튕김 차단(메뉴 등 내부 가로 스크롤은 유지) */
 html,body{overflow-x:hidden;overscroll-behavior-x:none}
 @supports(overflow:clip){html,body{overflow-x:clip}}
