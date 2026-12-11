@@ -302,15 +302,14 @@ td:last-child{color:var(--ion)}
 
 <style>
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:6px}
-.mcard{display:flex;min-height:218px;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 38px -28px rgba(10,60,80,.4);animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) backwards;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.mcard{display:flex;min-height:250px;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 38px -28px rgba(10,60,80,.4);animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) backwards;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
 .mcard:hover{translate:0 -5px;border-color:var(--c);box-shadow:0 32px 54px -30px rgba(10,60,80,.55)}
-.mside{flex:none;width:170px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px 0 14px;background:var(--g);background-size:100% 180%;transition:background-position .6s}
+.mside{flex:none;width:200px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 0 12px;background:var(--g);background-size:100% 180%;transition:background-position .6s}
 .mside::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.9) 1.2px,transparent 1.4px) 0 0/14px 14px;opacity:.55;pointer-events:none}
 .mcard:hover .mside{background-position:0 100%}
-.mslot{position:absolute;top:12px;left:50%;translate:-50% 0;width:38px;height:8px;border-radius:99px;background:var(--bg);box-shadow:inset 0 1px 3px rgba(10,60,80,.3);z-index:1}
-.mph{position:relative;z-index:1;width:112px;height:142px;border-radius:16px;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 14px 28px -12px rgba(10,60,80,.5)}
+.mph{position:relative;z-index:1;width:164px;height:206px;border-radius:16px;overflow:hidden;border:3px solid #fff;background:#fff;box-shadow:0 14px 28px -12px rgba(10,60,80,.5)}
 .mph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
-.mph.none{display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:32px;color:var(--c)}
+.mph.none{display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:44px;color:var(--c)}
 .morg{position:relative;z-index:1;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--c)}
 .mbd{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:24px 24px 18px}
 .mbd h4{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.025em;line-height:1.3;color:var(--ink);word-break:keep-all}
@@ -330,7 +329,7 @@ td:last-child{color:var(--ion)}
 .agrid .deg span{display:block}
 .agrid .none{grid-column:1/-1;color:var(--mute)}
 @media(max-width:960px){.mgrid{grid-template-columns:1fr}.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.mside{width:104px}.mem{font-size:10.5px}.mrow .cp{padding:4px 7px;font-size:9.5px}.mph{width:84px;height:108px}.morg{font-size:9px;letter-spacing:.08em}.mbd{padding:18px 16px 14px}.mbd h4{font-size:17px}.mbd h4 small{display:block;margin:0}.agrid{grid-template-columns:1fr}}
+@media(max-width:560px){.mside{width:126px}.mem{font-size:10px;letter-spacing:-.02em}.mrow .cp{padding:4px 7px;font-size:9.5px}.mph{width:108px;height:140px}.mph.none{font-size:32px}.morg{font-size:9px;letter-spacing:.08em}.mbd{padding:18px 12px 14px}.mbd h4{font-size:17px}.mbd h4 small{display:block;margin:0}.agrid{grid-template-columns:1fr}}
 </style>
 <section class="s pg" data-pg="members" id="members">
   <div class="wrap">
@@ -917,7 +916,7 @@ function personCard(s,i){
   var side=el("div","mside"),ph=el("div","mph"),im=el("img");
   if(s[3]){im.src=s[3];im.alt=s[0]}else{ph.className+=" none";ph.appendChild(el("span","",s[0].split(" ").map(function(w){return w[0]}).join("").slice(0,2)))}
   if(s[3]){im.loading="lazy";ph.appendChild(im)}
-  side.append(el("i","mslot"),ph,el("span","morg","ELSE · DGIST"));
+  side.append(ph,el("span","morg","ELSE · DGIST"));
   var bd=el("div","mbd"),h=el("h4","",s[0]);
   if(s[4])h.appendChild(el("small","",s[4]));
   bd.append(h,el("span","mrole",s[1]));
