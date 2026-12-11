@@ -487,6 +487,16 @@ td:last-child{color:var(--ion)}
 .form .hint{font-size:13px;color:var(--spark);min-height:20px}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}.cl li{grid-template-columns:1fr;gap:2px}}
 </style>
+<style>
+#contact .cgrid{display:grid;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
+#contact .cl{border-radius:2px;align-content:stretch}
+.cmap{display:flex;flex-direction:column;min-width:0}
+.cmap iframe{flex:1;width:100%;min-height:380px;border:1px solid var(--line);background:var(--panel)}
+.cmap p{display:flex;gap:22px;margin-top:12px;font-size:13px}
+.cmap a{color:var(--ion);text-decoration:none}
+.cmap a:hover{text-decoration:underline}
+@media(max-width:860px){#contact .cgrid{grid-template-columns:minmax(0,1fr)}.cmap iframe{min-height:300px}}
+</style>
 <section class="s pg" data-pg="contact" id="contact">
   <div class="wrap">
     <div class="head"><div><span class="mono idx">Contact</span><h2>Visit us</h2></div></div>
@@ -499,6 +509,10 @@ td:last-child{color:var(--ion)}
         <li><span class="mono">Email</span><span>dukelee@dgist.ac.kr</span></li>
         <li><span class="mono">Phone</span><span>+82-53-785-6411 (professor)<br>+82-53-785-6421 (student office)</span></li>
       </ul>
+      <div class="cmap">
+        <iframe title="DGIST 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=DGIST%2C%20333%20Techno%20jungang-daero%2C%20Daegu&amp;z=15&amp;hl=ko&amp;output=embed"></iframe>
+        <p><a href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%9B%90" target="_blank" rel="noopener">네이버 지도 ↗</a><a href="https://map.kakao.com/link/search/%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%9B%90" target="_blank" rel="noopener">카카오맵 ↗</a></p>
+      </div>
     </div>
   </div>
 </section>
