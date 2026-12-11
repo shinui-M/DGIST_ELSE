@@ -862,14 +862,20 @@ body.spring .hero{--veil:253,247,249}
 .hero .gdots button{width:6px;height:6px}
 .hero .gdots button[aria-current="true"]{width:16px}
 }
-/* 휴대폰: 멤버·졸업생 사진은 원본 비율 그대로(좌우 잘림 없음) */
+/* 휴대폰: 사진을 카드 위에 꽉 채움(잘림·여백 없음) */
 @media(max-width:560px){
-.mside{width:128px;display:flex;flex-direction:column;justify-content:center;background:var(--bg2)}
+.mcard{flex-direction:column;min-height:0}
+.mside{width:100%}
 .mph{position:static;width:100%}
-.mph img{height:auto;object-fit:contain}
-.mph.none{aspect-ratio:3/4}
-.aph{align-self:stretch;min-height:122px}
-.aph img{object-fit:contain;object-position:50% 50%}
+.mph img{height:auto}
+.mph.none{aspect-ratio:3/4;font-size:34px}
+.agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.agrid li{flex-direction:column;min-height:0}
+.aph{width:100%}
+.aph img{position:static;display:block;width:100%;height:auto}
+.aph span{aspect-ratio:3/4;display:grid;place-items:center}
+.abd{flex:1;padding:12px}
+.agrid .none{grid-column:1/-1}
 }
 </style>
 <script src="news.js"></script>
