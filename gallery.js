@@ -1,6 +1,6 @@
 /* [연도탭, 제목, 설명, 파일명(gallery/·gallery/t/ 안의 .jpg), 가로사진=1] — 최신순 */
 window.GALLERY_ARCHIVE=[
-["2026","Merry Christmas!","","g75",1],
+["2026","Merry Christmas!","Holiday","g75",1],
 ["2026", "2026 추계 전기화학회", "KECS", "g00", 1],
 ["2026", "2026 졸업식", "2026.08.14", "g01", 1],
 ["2026", "2026 스승의날", "Teacher's Day", "g02", 1],
