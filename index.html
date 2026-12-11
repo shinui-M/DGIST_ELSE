@@ -871,6 +871,10 @@ body.spring .hero{--veil:253,247,249}
 .hero .gdots button{width:6px;height:6px}
 .hero .gdots button[aria-current="true"]{width:16px}
 }
+/* 홈 사진의 위·왼쪽 경계를 부드럽게 */
+.hbg{--fl:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 9%,#000 24%);--ft:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 55px,#000 140px);
+-webkit-mask-image:var(--fl),var(--ft);mask-image:var(--fl),var(--ft);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media(max-width:560px){.hbg{--ft:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.4) 40px,#000 105px);--fl:linear-gradient(to right,transparent 0,rgba(0,0,0,.4) 12%,#000 34%)}}
 /* 좌우 흔들림 방지: 가로 이동·튕김 차단(메뉴 등 내부 가로 스크롤은 유지) */
 html,body{overflow-x:hidden;overscroll-behavior-x:none}
 @supports(overflow:clip){html,body{overflow-x:clip}}
