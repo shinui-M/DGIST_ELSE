@@ -99,6 +99,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 </style>
 <section class="hero pg" data-pg="top" id="top">
+  <div class="hbg" id="gshow"><div class="gslides" id="gslides"></div></div>
   <canvas id="cell" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1 class="hlogo"><img src="logo.svg" alt="ELSE"></h1>
@@ -106,6 +107,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
     <div class="welcome"><b>Welcome to ELSE,</b><p>A leading academic research group specialized in electrochemistry for sustainable energy.</p></div>
     <div class="cta"><a class="btn solid" href="#research">Research</a><a class="btn" href="#news">Latest News</a><a class="btn ghost" href="#contact">Contact</a></div>
   </div>
+  <div class="gdots" id="gdots"></div>
 </section>
 
 <style>
@@ -148,7 +150,6 @@ section.s{padding:120px 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.pub{grid-template-columns:1fr}.bc.a,.bc.d{grid-column:span 6}.bc.b,.bc.c{grid-column:span 3}}
 @media(max-width:560px){.bc.b,.bc.c{grid-column:span 6}.bc{min-height:200px}}
 </style>
-<div class="gstrip pg" data-pg="top"><div class="wrap"><div class="gshow" id="gshow"><div class="gslides" id="gslides"></div><div class="gdots" id="gdots"></div></div></div></div>
 <section class="s pg hs" data-pg="top">
   <div class="wrap">
     <div class="head"><div><span class="mono idx">Research</span><h2>Exploring secret<br>of electrochemistry</h2></div><a class="more-link" href="#research">View research →</a></div>
@@ -818,6 +819,25 @@ body.spring #petals{display:block}
 .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
 .lb .lx{top:14px;right:14px}.lb .lp{left:14px;bottom:14px}.lb .ln{right:14px;bottom:14px}
 .nimg{display:block;max-width:min(100%,420px);height:auto;margin:10px 0;border:1px solid var(--line)}
+.ggrid .gyear{grid-column:1/-1;font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em;margin:22px 0 0}
+.ggrid .gyear:first-child{margin-top:0}
+/* 홈 상단: 야외 사진 대신 넘어가는 사진 */
+.hero,body.xmas .hero,body.spring .hero{background:var(--bg2);min-height:620px}
+.hbg{position:absolute;top:0;bottom:0;right:0;left:28%;overflow:hidden}
+.hbg .gslides{height:100%}
+.hbg .gs{aspect-ratio:auto;min-height:0;height:100%;padding:0}
+.hbg .gs b,.hbg .gs span,.hbg .gs::after{display:none}
+.hero{--veil:242,249,251}
+body.xmas .hero{--veil:246,250,247}
+body.spring .hero{--veil:253,247,249}
+.hero::after,body.xmas .hero::after,body.spring .hero::after{background:linear-gradient(to right,rgb(var(--veil)) 28%,rgba(var(--veil),.8) 40%,rgba(var(--veil),0) 62%),linear-gradient(to bottom,transparent 82%,var(--bg))}
+.hero .gdots{right:26px;bottom:26px}
+@media(max-width:1050px){
+.hero,body.xmas .hero,body.spring .hero{min-height:0;padding-top:calc(72px + min(75vw,460px))}
+.hbg{left:0;top:72px;bottom:auto;height:min(75vw,460px)}
+.hero::after,body.xmas .hero::after,body.spring .hero::after{display:none}
+.hero .gdots{right:14px;bottom:auto;top:calc(72px + min(75vw,460px) - 22px);gap:5px}
+}
 </style>
 <script src="news.js"></script>
 <script src="gallery.js"></script>
@@ -1093,8 +1113,11 @@ var gt=document.getElementById("gtabs"),gg=document.getElementById("ggrid");
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function renderGallery(y){
   gg.textContent="";
-  GALLERY[y].forEach(function(g,i){
-    var d=document.createElement("div");d.className="gt";d.style.animationDelay=(i*35)+"ms";
+  var list=y==="all"?GKEYS.reduce(function(a,k){return a.concat(GALLERY[k].map(function(g,i){return {g:g,head:i?"":k}}))},[]):GALLERY[y].map(function(g){return {g:g}});
+  list.forEach(function(it,i){
+    var g=it.g;
+    if(it.head){var yh=document.createElement("h3");yh.className="gyear";yh.textContent=it.head;gg.appendChild(yh)}
+    var d=document.createElement("div");d.className="gt";d.style.animationDelay=(Math.min(i,16)*35)+"ms";
     var h=190+(hue(g[0])%60);
     d.style.setProperty("--g","linear-gradient(135deg,hsl("+h+",70%,84%),hsl("+(h+40)+",70%,93%))");
     var b=document.createElement("b");b.textContent=g[0];
@@ -1103,27 +1126,41 @@ function renderGallery(y){
     if(g[2]){
       var im=new Image();im.loading="lazy";im.alt=g[0];im.src="gallery/t/"+g[2]+".jpg";d.prepend(im);d.className+=" hasimg";
       d.tabIndex=0;d.setAttribute("role","button");
-      d.onclick=function(){openLb(y,i)};
-      d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(y,i)}};
+      d.onclick=function(){openLb(g)};
+      d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(g)}};
     }
     gg.appendChild(d);
   });
 }
 /* 크게 보기 */
-function openLb(y,i){
-  var list=GALLERY[y].filter(function(g){return g[2]}),n=list.indexOf(GALLERY[y][i]),back=document.activeElement;
+function openLb(item){
+  /* 연도 구분 없이 전체 사진을 이어서 넘김 */
+  var list=GKEYS.reduce(function(a,k){return a.concat(GALLERY[k].filter(function(g){return g[2]}))},[]),n=list.indexOf(item),back=document.activeElement;
   var o=document.createElement("div");o.className="lb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.tabIndex=-1;
   var f=document.createElement("figure"),im=new Image(),cap=document.createElement("figcaption");f.append(im,cap);
+  var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches,seq=0,x0=null;
   function btn(c,t,l,fn){var b=document.createElement("button");b.type="button";b.className=c;b.textContent=t;b.setAttribute("aria-label",l);b.onclick=function(e){e.stopPropagation();fn()};o.appendChild(b)}
-  function show(k){n=(k+list.length)%list.length;im.src="gallery/"+list[n][2]+".jpg";im.alt=list[n][0];cap.textContent=list[n][0]+" · "+list[n][1]}
+  function src(k){return "gallery/"+list[(k+list.length)%list.length][2]+".jpg"}
+  function show(k,dir){
+    n=(k+list.length)%list.length;var my=++seq,next=new Image();next.src=src(n);
+    function put(){
+      if(my!==seq)return;
+      im.src=next.src;im.alt=list[n][0];cap.textContent=list[n][0]+" · "+list[n][1]+"  ("+(n+1)+" / "+list.length+")";
+      if(dir&&!calm&&im.animate)im.animate([{transform:"translateX("+(dir*70)+"px)",opacity:0},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});
+      new Image().src=src(n+1);new Image().src=src(n-1);
+    }
+    (next.decode?next.decode():Promise.resolve()).then(put,put);
+  }
   function close(){document.removeEventListener("keydown",key);o.remove();document.body.style.overflow="";if(back)back.focus()}
-  function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(n-1);else if(e.key==="ArrowRight")show(n+1)}
-  o.appendChild(f);btn("lx","×","닫기",close);btn("lp","‹","이전 사진",function(){show(n-1)});btn("ln","›","다음 사진",function(){show(n+1)});
+  function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(n-1,-1);else if(e.key==="ArrowRight")show(n+1,1)}
+  o.appendChild(f);btn("lx","×","닫기",close);btn("lp","‹","이전 사진",function(){show(n-1,-1)});btn("ln","›","다음 사진",function(){show(n+1,1)});
   o.onclick=function(e){if(e.target===o||e.target===f)close()};
-  document.addEventListener("keydown",key);document.body.appendChild(o);document.body.style.overflow="hidden";show(n);o.focus();
+  o.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  o.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)show(n+(dx<0?1:-1),dx<0?1:-1)});
+  document.addEventListener("keydown",key);document.body.appendChild(o);document.body.style.overflow="hidden";show(n,0);o.focus();
 }
-GKEYS.forEach(function(y,i){
-  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=y.replace(/^(\d{4})–\d{2}(\d{2})$/,function(m,a,b2){return "20"+b2+"–"+a.slice(2)});b.setAttribute("aria-pressed",i===0);
+["all"].concat(GKEYS).forEach(function(y,i){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=y==="all"?"전체":y.replace(/^(\d{4})–\d{2}(\d{2})$/,function(m,a,b2){return "20"+b2+"–"+a.slice(2)});b.setAttribute("aria-pressed",y===GKEYS[0]);
   b.onclick=function(){gt.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});renderGallery(y)};
   gt.appendChild(b);
 });
@@ -1148,7 +1185,6 @@ renderGallery(GKEYS[0]);
   function go(n){cur=(n+all.length)%all.length;sl.style.transform="translateX("+(-cur*100)+"%)";
     Array.prototype.forEach.call(dt.children,function(k,i){k.setAttribute("aria-current",i===cur)})}
   function start(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},4000)}
-  box.onmouseenter=function(){clearInterval(timer)};box.onmouseleave=start;
   go(0);start();
 })();
 
