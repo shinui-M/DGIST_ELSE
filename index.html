@@ -164,11 +164,17 @@ section.s{padding:120px 0;border-bottom:1px solid var(--line)}
 <section class="s pg hs" data-pg="top">
   <div class="wrap">
     <div class="head"><div><span class="mono idx">Contact</span><h2>Visit us</h2></div><a class="more-link" href="#contact">Contact →</a></div>
+    <div class="cgrid2">
     <ul class="cl hc">
       <li><span class="mono">Address</span><span>333 Techno Jungang-daero, Hyeonpung-eup, Dalseong-gun, Daegu, Republic of Korea 42988</span></li>
       <li><span class="mono">Email</span><span>dukelee@dgist.ac.kr</span></li>
       <li><span class="mono">Phone</span><span>+82-53-785-6411</span></li>
     </ul>
+      <div class="cmap">
+        <iframe title="DGIST E6 건물 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=35.707860%2C128.453425&amp;z=16&amp;hl=ko&amp;output=embed"></iframe>
+        <p><a href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%9B%90" target="_blank" rel="noopener">네이버 지도 ↗</a><a href="https://map.kakao.com/link/search/%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EC%9B%90" target="_blank" rel="noopener">카카오맵 ↗</a></p>
+      </div>
+    </div>
   </div>
 </section>
 <section class="s pg" data-pg="research" id="research">
@@ -521,6 +527,24 @@ td:last-child{color:var(--ion)}
 footer{padding:36px 0;background:var(--bg2)}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </style>
+<style>
+.cgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
+.cgrid2 .cl{border-radius:2px;max-width:none;margin:0;align-content:stretch}
+.cgrid2 .cmap iframe{min-height:300px}
+@media(max-width:860px){.cgrid2{grid-template-columns:minmax(0,1fr)}}
+.nlist li{grid-template-columns:130px 110px minmax(0,1fr) 20px;row-gap:0}
+.nlist li.has{cursor:pointer}
+.nlist li.has .x{justify-self:end;width:9px;height:9px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .3s}
+.nlist li.open .x{transform:rotate(225deg)}
+.nlist li.open{background:rgba(8,127,116,.05)}
+.nlist .nd{grid-column:3/-1;display:grid;grid-template-rows:0fr;visibility:hidden;cursor:auto;transition:grid-template-rows .3s ease,visibility .3s}
+.nlist .nd>div{overflow:hidden;min-height:0}
+.nlist .nd p{font-size:13.5px;line-height:1.65;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+.nlist .nd p:first-child{margin-top:14px}
+.nlist .nd a{color:var(--ion)}
+.nlist li.open .nd{grid-template-rows:1fr;visibility:visible}
+@media(max-width:760px){.nlist li{grid-template-columns:minmax(0,1fr) auto 18px}.nlist .t{grid-column:1/-1;order:4}.nlist li.has .x{order:3}.nlist .nd{grid-column:1/-1;order:5}}
+</style>
 <footer><div class="wrap"><div class="faff"><img class="d" src="dgist.png" alt="DGIST 대구경북과학기술원"><img class="b" src="bk21.png" alt="BK21 FOUR"></div><span class="mono">© DGIST ELSE. All Rights Reserved.</span><span class="mono">Electrochemistry Laboratory for Sustainable Energy</span></div></footer>
 
 <style>
@@ -775,32 +799,28 @@ body.spring #petals{display:block}
 .tab{padding:9px 16px;font-size:14.5px}
 }
 </style>
+<script src="news.js"></script>
 <script>
 function __main(){
 var D=window.__D||{};
 /* ---------- data ---------- */
-var NEWS=(D.news&&D.news.length)?D.news.map(function(r){return[r.date_label,r.kind,r.body]}):[
-["Latest","paper","The 108th paper has been accepted in Advanced Energy Materials!"],
-["2026.08.25","welcome","Welcome Shinui Moon!"],
-["2026.08.24","paper","The 107th paper has been accepted in ACS NANO!"],
-["2026.03.18","paper","The 106th paper has been accepted in Journal of Energy Chemistry!"],
-["2026.03.03","welcome","Welcome Myeongjae Kim, Seunghyeon Lee and Heeseo Song !"],
-["2025.12.16","award","Sewon Eom won 'Outstanding Researcher Award' in energy night of ESE!"],
-["2025.12.15","award","Yaejin Kim won 'Excellent Poster Presentation award' in fall meeting of KECS (2025)"],
-["2025.12.04","award","Sewon Eom won 'Excellent Poster Presentation award & Best paper award' in fall meeting of KSIEC (2025)"],
-["2025.11.24","award","Yaejin Kim won 'DONGWOO FINE-CHEM Excellent Poster award ' in fall meeting of KCS (2025)"],
-["2025.11.24","welcome","Welcome Injun Jung!"],
-["2025.08.05","paper","The 105th paper has been accepted in Small!"],
-["2025.08.04","paper","The 104th paper has been published in Advanced Energy Materials!"],
-["2025.07.09","award","Sewon Eom won 'Excellent Poster award' in summer symposium of KCS (2025)"],
-["2025.05.28","alumni","Junsik Kang Appointed as Postdoctoral Researcher at the University of Oxford"],
-["2025.05.12","award","Sewon Eom won 'Best Oral Presentation & Excellent Poster award' in spring meeting of KECS & KCS (2025)"],
-["2025.05.09","paper","The 103rd paper has been published in Energy Storage Materials!"],
-["2025.05.02","paper","The 102nd paper has been published in ACS Energy Letters!"],
-["2025.04.22","paper","The 101st paper has been published in ACS NANO!"],
-["2025.04.01","paper","The 100th paper has been published in Nano Trends!"],
-["2025.03.21","paper","The 99th paper has been published in Batteries!"]
-];
+/* 보관본(news.js) + DB에 새로 추가한 뉴스. 같은 제목은 한 번만 표시 */
+var NEWS=(function(){
+  var K={p:"paper",a:"award",w:"welcome",l:"alumni"};
+  var list=(window.NEWS_ARCHIVE_TEXT||"").split("\n@@").slice(1).map(function(b){
+    var ln=b.trim().split("\n"),h=ln.shift().split("|");
+    return [h[0],K[h[1]],h.slice(2).join("|"),ln.join("\n")];
+  });
+  function key(t){return String(t).toLowerCase().replace(/[^a-z0-9가-힣]+/g,"")}
+  var seen={};list.forEach(function(n){seen[key(n[2])]=n});
+  (D.news||[]).forEach(function(r){
+    var hit=seen[key(r.body)];
+    if(hit){if(r.detail)hit[3]=r.detail;return}
+    var n=[r.date_label,r.kind,r.body,r.detail||""];seen[key(r.body)]=n;list.push(n);
+  });
+  function order(d){return /^\d/.test(d)?d:"9999"}
+  return list.map(function(n,i){return [n,i]}).sort(function(x,y){return order(y[0][0]).localeCompare(order(x[0][0]))||x[1]-y[1]}).map(function(x){return x[0]});
+})();
 var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r.name,r.program,r.email||"",r.photo||"",r.name_ko||"",r.education||""]}):[
 ["Bongwoo Kwon","Integrated M.S. & Ph.D.","kbw990416@dgist.ac.kr","","","B.S. School of Applied Chemical Engineering, Kyungpook National University (2024)"],
 ["Minsoo Park","Combined UG & Grad Program","soo2001a@dgist.ac.kr","","박민수","B.S. School of Undergraduate Studies, DGIST (2026)"],
@@ -868,27 +888,48 @@ var GALLERY=(D.gallery&&D.gallery.length)?D.gallery.reduce(function(o,r){(o[r.ye
 var KIND={paper:"Paper",award:"Award",welcome:"Welcome",alumni:"Alumni"};
 
 /* ---------- news ---------- */
+function newsItem(n){
+  var li=document.createElement("li");
+  var d=document.createElement("span");d.className="d";d.textContent=n[0];
+  var k=document.createElement("span");k.className="k "+n[1];k.textContent=KIND[n[1]]||n[1];
+  var t=document.createElement("span");t.className="t";t.textContent=n[2];
+  var x=document.createElement("span");x.className="x";x.setAttribute("aria-hidden","true");
+  li.append(d,k,t,x);
+  if(n[3]){
+    li.className="has";li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-expanded","false");
+    var box=document.createElement("div");box.className="nd";var inner=document.createElement("div");box.appendChild(inner);
+    n[3].split("\n").forEach(function(line){
+      var p=document.createElement("p");
+      line.split(/(https?:\/\/\S+)/).forEach(function(part){
+        if(/^https?:\/\//.test(part)){var a=document.createElement("a");a.href=part;a.target="_blank";a.rel="noopener";a.textContent=part;p.appendChild(a)}
+        else if(part)p.appendChild(document.createTextNode(part));
+      });
+      inner.appendChild(p);
+    });
+    li.appendChild(box);
+    var toggle=function(){var o=li.classList.toggle("open");li.setAttribute("aria-expanded",o)};
+    li.onclick=function(e){if(e.target.closest("a,.nd"))return;toggle()};
+    li.onkeydown=function(e){if(e.target===li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle()}};
+  }
+  return li;
+}
 var nlist=document.getElementById("nlist"),nf=document.getElementById("nfilters"),nmore=document.getElementById("nmore");
-var curKind="all",shown=8;
+var curKind="all",shown=12;
 function renderNews(){
   nlist.textContent="";
   var items=NEWS.filter(function(n){return curKind==="all"||n[1]===curKind});
   items.slice(0,shown).forEach(function(n,i){
-    var li=document.createElement("li");
-    var d=document.createElement("span");d.className="d";d.textContent=n[0];
-    var k=document.createElement("span");k.className="k "+n[1];k.textContent=KIND[n[1]];
-    var t=document.createElement("span");t.className="t";t.textContent=n[2];
-    li.style.animationDelay=(i%8*40)+"ms";li.append(d,k,t);nlist.appendChild(li);
+    var li=newsItem(n);li.style.animationDelay=(i%12*30)+"ms";nlist.appendChild(li);
   });
   nmore.hidden=items.length<=shown;
 }
 ["all","paper","award","welcome","alumni"].forEach(function(k){
   var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=k==="all"?"All":KIND[k];
   b.setAttribute("aria-pressed",k==="all");
-  b.onclick=function(){curKind=k;shown=8;nf.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});renderNews()};
+  b.onclick=function(){curKind=k;shown=12;nf.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});renderNews()};
   nf.appendChild(b);
 });
-nmore.onclick=function(){shown+=8;renderNews()};
+nmore.onclick=function(){shown+=12;renderNews()};
 renderNews();
 
 /* ---------- members ---------- */
@@ -1144,13 +1185,7 @@ renderGallery(GKEYS[0]);
   var src=document.querySelector("#research .bento");
   if(src)document.getElementById("hres").appendChild(src.cloneNode(true));
   var hn=document.getElementById("hnews");
-  NEWS.slice(0,4).forEach(function(n){
-    var li=document.createElement("li");
-    var d=document.createElement("span");d.className="d";d.textContent=n[0];
-    var k=document.createElement("span");k.className="k "+n[1];k.textContent=KIND[n[1]];
-    var t=document.createElement("span");t.className="t";t.textContent=n[2];
-    li.append(d,k,t);hn.appendChild(li);
-  });
+  NEWS.slice(0,4).forEach(function(n){hn.appendChild(newsItem(n))});
 })();
 var PATENTS=(D.patents&&D.patents.length)?D.patents.reduce(function(o,r){(o[r.category]=o[r.category]||[]).push(r.category==="dr"?[r.title,r.inventors||"",r.numbers||"",String(r.year||""),r.status==="published"?"p":"r"]:[r.title,r.inventors||"",r.numbers||""]);return o},{ir:[],ip:[],dr:[],dp:[]}):{"ir":[["Lithium secondary battery containing capsule for controlled-release of additives","Hochun Lee, Hyeong-Jin Kim","US 7592095; CN 101213703; JP 5208736"],["Nonaqueous electrolyte comprising oxyanion and lithium secondary battery using the same","Hochun Lee, Hyeong-Jin Kim","TW 275196; CN 100561793; JP 5005814"],["Additive for nonaqueous electrolyte and secondary battery using the same","Hochun Lee, Tae-Yoon Park, Yongsu Choi, Hong-Kyu Park","CN 101213702; US 7910249"],["Additives for non-aqueous electrolytes and electrochemical device using the same","Hochun Lee, Tae-Yoon Park, Yongsu Choi, Soojin Yoon, Hong-Kyu Park","US 8119292; CN 101263627; TW 1304803"],["Additive for non-aqueous electrolyte and secondary battery using the same","Yusin Kim, Hyeong-Jin Kim, Hyeyun Cha, Hochun Lee","US 7666330; CN 101164191; TW 1332937; EP 1882282; US 7914707; DE 602006020431; CN 101747229"],["Method for regulating terminal voltage of cathode during overdischarge and cathode active material for lithium secondary battery","Sung-Kyun Chang, Seung-Tae Hong, Hyeong-Jin Kim, Duk-Hyun Ryu, Eun-Young Goh, Hochun Lee, Jun-Yong Jeong, Jin-Hee Yeon","JP 4790418; CA 2583278; CN 100344018; EP 2270901; EP 1665420; US 7695867"],["Additives for non-aqueous electrolyte and lithium secondary battery using the same","Hochun Lee, Sun-Sik Shin, Hong-Kyu Park, Joomi Jeon, Jeong-Ju Cho","US 7927747; CN 101375459"],["Non-aqueous electrolyte and electrochemical device comprising the same","Soojin Yoon, Hochun Lee, Jeong-Ju Cho","CN 10154826"],["Non-aqueous electrolyte and electrochemical device comprising the same","Hochun Lee, Jeong-Ju Cho","CN 101548426; EP 2070150"],["System and method for estimating long term characteristics of battery","Hyun-Kon Song, Jeong-Ju Cho, Yeon-Uk Choo, Mi-Young Son, Hochun Lee","US 8412685"],["Lithium secondary battery of improved high-temperature cycle life characteristics","Jonghwan Kim, Jisang Yu, Jeong-Ju Cho, Hochun Lee, Joomi Jeon, Yongsu Choi, Ra-Young Hwang","CN 101601163; US 7923157; EP 2115808; JP 5143847"],["Non-aqueous electrolyte and secondary battery using the same","Hochun Lee, Jeong-Ju Cho","US 8124285; CN 101507042; EP 2054967"],["Additive having cyano group for non-aqueous electrolyte and electrochemical device using the same","Hochun Lee, Jongho Jeon, Yongsu Choi, Jeong-Ju Cho","EP 2044645; CN 10152822"],["Lactam-based additive for electrolyte and secondary battery comprising the same","Hochun Lee, Soojin Yoon, Jeong-Ju Cho","US 7947398; CN 101401251; EP 2135319"],["Non-aqueous electrolyte solution for lithium ion secondary battery and lithium ion secondary battery having the same","Hochun Lee, Jeong-Ju Cho, Jongho Jeon","US 8455143; JP 5220850"],["Non-aqueous electrolyte and secondary battery comprising the same","Hochun Lee, Jeong-Ju Cho, Soojin Yoon","EP 2158635"],["Non-aqueous electrolyte and electrochemical device having the same","Jongho Jeon, Hochun Lee, Jeong-Ju Cho","CN 101682080"],["Non-aqueous electrolyte solution and electrochemical device comprising the same","Jeong-Ju Cho, Hochun Lee, Su-jin Yoon, Soo-min Park","EP 2269261"],["Non-aqueous electrolyte solution for lithium secondary battery and lithium secondary battery comprising the same","Jong-Ho Jeon, Soo-jin Kim, Hochun Lee","US 8268489"],["Lithium secondary battery with improved cell characteristics","Soojin Kim, Hong-Kyu Park, Sungkyun Chang, Jeong-Ju Cho, Hochun Lee","US 8026008"],["Non-aqueous electrolyte solution for lithium secondary battery and lithium secondary battery comprising the same","Jong-Ho Jeon, Jeong-Ju Cho, Hochun Lee","US 8277972"],["System and method for estimating long term characteristics of battery","Hyun-Kon Song, Jeong-Ju Cho, Yeon-Uk Choo, Mi-Young Son, Hochun Lee","US 8412658"],["Non-aqueous electrolyte and electrochemical device comprising the same","Hochun Lee, Jeong-Ju Cho, Soojin Yoon, Su-Min Park","CN 101548426; EP 2269261"]],"ip":[["Pouch-type lithium secondary battery","Hochun Lee, Jeong-Ju Cho, Jongho Jeon","EP2238643; US2010-0279168; JP2011-508956"],["Additives for non-aqueous electrolyte and secondary battery using the same","Mi-Young Son, Jeong-Ju Cho, Hochun Lee, Joomi Jeon, Sunghoon Yu","CN101682088; JP2010-527134"],["Non-aqueous electrolyte and lithium secondary battery having the same","Jongho Jeon, Hochun Lee, Jeong-Ju Cho","US2010-0273064; CN101682079; EP2160788; JP2010-529634"],["Non-aqueous electrolyte lithium secondary battery","Jongho Jeon, Hochun Lee, Jeong-Ju Cho","CN101779325; US2011-0111305; EP2526578; JP2010-537369"],["Non-aqueous electrolyte lithium secondary battery","Jongho Jeon, Hochun Lee, Jeong-Ju Cho","US2010-0266905; CN101803101; EP2206189"],["Method of preparing gel polymer electrolyte secondary battery and Gel polymer electrolyte secondary battery","Sung-Hoon Yu, Hochun Lee","US2011-0195314; CN102119462; JP2011-530782; WO2010-016727"],["Cylindrical lithium secondary battery","Mi-Young Son, Jeong-Ju Cho, Hochun Lee, Jong-Ho Jeon","US2011-0183161; CN102077407; JP2011-526726; EP2304837; WO2010-002089"],["Nonaqueous Electrolyte Lithium Secondary Battery","Jong-Ho Jeon, Soo-jin Kim, Hochun Lee","US2012-0202123; TW201023414; EP2355213; CN102210046; JP2012-505514; WO2010-056020"]],"dr":[["비수전해액을 이용한 리튬 이차 전지","안순호, 김형진, 이한호, 이재헌, 조정주, 손미영, 이호춘","KR0482816","2004","r"],["고온 보존 특성이 향상 된 리튬 2차 전지","최승돈, 김형진, 김동명, 이상훈, 이호춘","KR0561654","2006","r"],["고순도 플루오르에틸렌 카보네이트의 제조 방법","하용준, 정현민, 박진현, 김형진, 이호춘, 이철행, 김용호","KR0609948","2006","r"],["과방전시 양극 종료전압을 조절하는 방법 및 리튬 이차 전지용 양극활물질","장성균, 김형진, 정준용, 홍승태, 이호춘, 고은영, 류덕현, 연진희","KR0612089","2006","r"],["산소 음이온을 포함하는 비수계 전해액 및 이를 이용한 리튬 이차 전지","이호춘, 김형진","KR0705262","2007","r"],["비수 전해액 첨가제 및 이를 이용한 이차 전지","이호춘, 박태윤, 최용수, 박홍규","KR0725704","2007","r"],["비수전해액 첨가제 및 이를 이용한 전기 화학 소자","이호춘, 박태윤, 최용수, 윤수진, 박홍규","KR0746479","2007","r"],["비수전해액 첨가제 및 이를 이용한 이차 전지","김유신, 김형진, 차혜윤, 이호춘","KR0752040","2007","r"],["첨가제 담지 서방성 캡슐을 포함하고 있는 리튬 이차전지","이호춘, 김형진","KR0777126","2007","r"],["비수전해액 첨가제 및 이를 이용하는 리튬 이차 전지","이호춘, 신선식, 박홍규, 전주미, 조정주","KR0789107","2007","r"],["이차 전지용 첨가제 및 이를 포함하는 리튬 이차 전지","이호춘, 최승돈, 김형진","KR0804980","2008","r"],["이차 전지용 집전체","방의용, 조정주, 장성균, 이호춘, 최상훈","KR0813411","2008","r"],["난연성 비수 전해액 및 이를 포함하는 이차전지","전종호, 이호춘, 윤성훈, 박철민, 박홍규","KR0856286","2008","r"],["비수 전해액 및 이를 포함하는 전기화학소자","윤수진, 조정주, 이호춘","KR0866764","2008","r"],["수분을 방출하는 화합물을 사용하여 안전성이 향상된 전기화학 소자","이호춘, 조정주","KR0872279","2008","r"],["비수 전해액 및 이를 포함하는 전기화학소자","이호춘, 조정주, 윤수진, 박수민","KR0873270","2008","r"],["열팽창 물질을 사용하여 안전성이 향상된 전기 화학 소자 및 이의 제조 방법","이호춘, 박홍규","KR0873564","2008","r"],["전기화학적으로 증착된 유무기 복합체를 포함하는 전극 및 이의 제조 방법, 상기 전극을 구비하는 전기 화학 소자","이호춘, 조정주, 하수현","KR0893486","2009","r"],["비수전해액 및 이를 이용한 이차 전지","이호춘, 조정주","KR0898857","2009","r"],["비수전해액 및 이를 이용한 이차 전지","이호춘, 조정주","KR0898857","2009","r"],["배터리의장기 특성 예측 시스템 및 방법","송현곤, 조정주, 추연욱, 손미영, 이호춘","KR0911316","2009","r"],["고온 수명 특성이 향상된 리튬 이차전지","김종환, 유지상, 조정주, 이호춘, 전주미, 최용수, 황라영","KR0924650","2009","r"],["배터리의장기 특성 예측 시스템 및 방법","송현곤, 조정주, 추연욱, 손미영, 이호춘","KR0936892","2010","r"],["비수전해액 및 이를 이용한 이차 전지","이호춘, 조정주","KR0939896","2010","r"],["시아노기를 갖는 비수 전해액 첨가제 및 이를 이용한 전기화학소자","이호춘, 전종호, 최용수, 조정주","KR0941299","2010","r"],["내수성이 강화된 비수성 전해액 및 이를 포함하는 리튬 이차전지","이호춘, 박태윤, 최용수, 윤수진, 박홍규","KR0969130","2010","r"],["리튬 이차전지용 비수 전해액 및 이를 함유한 리튬 이차전지","김선영, 배준성, 최제원, 강희경, 구자훈, 박선주, 김정진, 박소영, 조정주, 이호춘","KR0980207","2010","r"],["파우치형 리튬 이차전지","이호춘, 전종호, 최용수, 조정주","KR0987280","2010","r"],["비수 전해액 및 이를 포함하는 이차 전지","이호춘, 하용준, 조정주, 이철행, 고정환, 윤수진, 이혜라","KR0993391","2010","r"],["락탐계열 전해액 첨가제 및 이를 포함하는 이차 전지","이호춘, 윤수진, 조정주","KR003432","2010","r"],["비수 전해액 및 이를 포함하는 이차 전지","이호춘, 조정주, 윤수진","KR0994935","2010","r"],["원통형 리튬 이차전지","손미영, 조정주, 이호춘, 전종호","KR1010377","2011","r"],["비수 전해액 리튬 이차전지","전종호, 조정주, 이호춘","KR1013650","2011","r"],["비수 전해액 및 이를 포함하는 전기화학소자","이호춘, 조정주, 윤수진","KR1177952","2012","r"],["비수전해액 첨가제 및 이를 이용하는 이차 전지","전주미, 조정주, 이호춘, 유성훈","KR1179392","2012","r"],["비수 전해액 및 이를 포함하는 전기화학소자","조정주, 이호춘, 윤수진","KR1179397","2012","r"],["가스 발생 구조체 및 이를 포함하는 전기화학소자","유성훈, 조정주, 이호춘","KR1122428","2012","r"],["비수전해액 첨가제 및 이를 이용하는 이차 전지","손미영, 조정주, 이호춘, 전주미, 유성훈","KR1115028","2012","r"],["가스 발생 구조체 및 이를 포함하는 전기화학소자","유성훈, 조정주, 이호춘","KR1225851","2013","r"],["비수 전해액 및 이를 이용한 이차 전지","유성훈, 조정주, 김수진, 이호춘, 성주환, 유수영, 김은영","KR1278794","2013","r"],["겔 폴리머 전해질 및 이를 포함하는 전기화학소자","유성훈, 조정주, 손미영, 이호춘, 송현곤","KR1102729","2011","r"],["리튬이온 이차전지용 비수 전해액 및 이를 함유한 리튬이온이차전지","이호춘, 조정주, 전종호","KR1062126","2011","r"],["비수전해액 및 이를 이용한 이차 전지","전종호, 조정주, 이호춘","KR1073221","2011","r"],["비수 전해액 및 이를 이용한 이차 전지","김수진, 조정주, 이호춘, 유성훈","KR1264449","2013","r"],["비수 전해액 및 이를 포함하는 전기화학소자","전종호, 조정주, 이호춘","KR1073233","2011","r"],["비수 전해액 리튬 이차전지","전종호, 조정주, 이호춘","KR1205375","2012","r"],["다공성 전극을 포함한 전기화학계의 전해액 젖음도에 대한정량적 측정 장치 및 방법","송현곤, 조정주, 이호춘, 유성훈, 전종호","KR10996940","2011","r"],["리튬 이차전지용 비수 전해액 및 이를 구비한 리튬 이차전지","전종호, 조정주, 이호춘","KR1060349","2011","r"],["겔 폴리머 전해질 이차전지 제조 방법 및 그에 의해 제조된 겔 폴리머 전해질 이차전지","유성훈, 이호춘","KR1173200","2012","p"],["리튬 이차전지용 비수 전해액 및 이를 구비한 리튬 이차전지","한영규, 이호춘, 유성훈, 정재훈","KR1105010","2012","p"],["비수 전해액 리튬 이차전지","전종호, 김수진, 이호춘","KR1107389","2012","p"],["리튬 이차전지용 비수 전해액 및 이를 구비한 리튬 이차전지","전종호, 김수진, 이호춘","KR1040404","2011","p"],["안전성이 향상된 리튬 이차전지","김수진, 박홍규, 장성균, 조정주, 이호춘","KR1152639","2012","p"],["전지특성이 향상된 리튬 이차전지","김수진, 박홍규, 장성균, 조정주, 이호춘","KR1141056","2012","p"],["비수 전해액 및 이를 포함하는 이차 전지","이호춘, 조정주, 윤수진","KR1175464","2012","p"],["전지케이스용 라미네이트 시트 및 이를 이용한 리튬 이차전지","전종호, 이호춘","KR1143302","2012","p"],["전지케이스용 라미네이트 시트 및 이를 이용한 리튬 이차전지","전종호, 이호춘","KR1145734","2012","p"]],"dp":[["안전소자가 구비된 이차전지","장성균, 이호춘, 최상훈, 이준환, 이재헌, 조정주","2006-0093777"],["반응성 물질을 담지한 열 열화성 캡슐을 포함하고 있는 리튬 이차전지","김수진, 이호춘, 김형진, 조정주","2007-0008084"],["과 충전 방지제를 담지한 열 열화성 캡슐을 포함하고 있는 리튬 이차전지","이호춘, 조정주, 김형진","2007-0008087"],["비수 전해액 첨가제 및 이를 이용한 이차 전지","이호춘, 박태윤, 최용수, 윤수진, 박홍규, 정현민, 안정애","2007-0031584"],["과 충전시 안전성이 우수한 전기화학소자","전주미, 유성훈, 조정주, 이호춘, 오병훈","2007-0066138"],["과 충전시 안전성이 우수한 전기화학소자","전주미, 유성훈, 조정주, 이호춘, 오병훈","2007-0066159"],["전극과 전해액 간의 젖음성이 향상된 전기화학소자 및 그 제조 방법","이호춘, 조정주","2008-0026888"],["비수전해액 첨가제 및 이를 이용한 이차 전지","조정주, 이호춘, 전종호, 최용수","2008-0097599"],["비수전해액 첨가제 및 이를 이용한 이차 전지","전종호, 최용수, 조정주, 이호춘","2008-0110160"],["비수전해액 첨가제 및 이를 이용한 이차 전지","전종호, 조정주, 이호춘","2008-0110404"],["리튬 이차전지용 비수 전해액 및 이를 함유한 리튬이차전지","김선영, 배준성, 최제원, 강희경, 구자훈, 박선주, 김정진, 박소영, 조정주, 이호춘","2009-0006691"],["안전성이 향상된 리튬 이차전지용 전해액 및 이를 포함하는 리튬 이차전지","김수진, 박홍규, 장성균, 조정주, 이호춘","2010-0135623"]]};
 (function(){
