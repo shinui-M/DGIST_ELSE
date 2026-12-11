@@ -35,6 +35,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem("else-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 </head>
 <body>
 
@@ -71,6 +72,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
       <div class="mi"><a href="#members">Members</a><div class="dd"><a href="#members/professor">Professor</a><a href="#members/students">Students</a><a href="#members/researchers">Researchers</a><a href="#members/alumni">Alumni</a></div></div>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a></nav>
+    <button type="button" class="tgl" id="tgl" aria-label="다크 모드 전환" title="다크 모드 전환"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button>
   </div>
 </header>
 
@@ -1464,6 +1466,40 @@ var PATENTS=(D.patents&&D.patents.length)?D.patents.reduce(function(o,r){(o[r.ca
     P.forEach(function(o,i){o.y+=o.vy;o.x+=o.vx+Math.sin(o.p)*.6;o.r+=o.vr;o.p+=.03;if(o.y>h+20||o.x>w+30)P[i]=mk(false);petal(o)});requestAnimationFrame(t)}
   document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)t()});
   t();
+})();
+</script>
+<style>
+/* ---------- 다크 모드 ---------- */
+.nav .menu{margin-left:auto}
+.tgl{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;margin-left:-8px}
+.tgl:hover{color:var(--ion);border-color:var(--ion)}
+.tgl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tgl .sun{display:none}
+html.dark .tgl .sun{display:block}html.dark .tgl .moon{display:none}
+html.dark{color-scheme:dark;background:#0c161d}
+html.dark body,html.dark body.xmas,html.dark body.spring{--bg:#0c161d;--bg2:#111f28;--panel:#152631;--line:rgba(160,210,225,.17);--ink:#e8f2f6;--mute:#9db4bf;--ion:#3ac7b6;--spark:#ff8758}
+html.dark .nav .wrap{background:rgba(18,33,43,.78);border-color:var(--line)}
+html.dark .mi .dd{background:rgba(21,38,49,.97)}
+html.dark .hero,html.dark body.xmas .hero,html.dark body.spring .hero{--veil:12,22,29}
+html.dark .hero .welcome p{color:#c3d5dd}
+html.dark .hbg img{filter:brightness(.82)}
+html.dark .tag,html.dark .partners span:not(.lg),html.dark .bc .bt span{background:rgba(255,255,255,.07)}
+html.dark .bc.a{background:linear-gradient(140deg,#123a37,var(--panel) 65%)}
+html.dark .bc.d{background:linear-gradient(140deg,var(--panel) 35%,#3a261f)}
+html.dark .btn.solid,html.dark .chip[aria-pressed="true"],html.dark body.xmas .chip[aria-pressed="true"],html.dark body.spring .chip[aria-pressed="true"]{background:var(--ion);border-color:var(--ion);color:#05221f}
+html.dark .chip[aria-pressed="true"]:hover,html.dark .btn:hover,html.dark .cp:hover{color:#05221f}
+html.dark .fig text[style]{fill:var(--ink)!important}
+html.dark .gdots button:not([aria-current="true"]){background:rgba(255,255,255,.35)}
+@media(max-width:560px){.nav .logo img{height:23px}.nav .wrap{gap:8px;padding-left:14px;padding-right:8px}.tgl{width:30px;height:30px;margin-left:0}}
+html.dark .faff img{mix-blend-mode:normal;background:#fff;border-radius:10px;padding:6px 10px;opacity:.9}
+html.dark .faff .d+.b{padding-left:10px;border-left:0}
+</style>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById("tgl");
+  function logos(){var d=r.classList.contains("dark");document.querySelectorAll(".logo img,.hlogo img").forEach(function(i){i.src=d?"logo-dark.svg":"logo.svg"});b.setAttribute("aria-pressed",d)}
+  b.onclick=function(){r.classList.toggle("dark");try{localStorage.setItem("else-theme",r.classList.contains("dark")?"dark":"light")}catch(e){}logos()};
+  logos();
 })();
 </script>
 </body>
