@@ -916,6 +916,13 @@ section.s.hs1{padding-top:32px}
 .mrow{flex-direction:column;align-items:flex-start;gap:4px;padding-top:9px}
 .mem{font-size:10.5px;line-height:1.4}
 }
+/* 멤버 사진 크기 통일: 4:5, 넘치는 부분은 하단만 자름 */
+.mph{position:static;width:100%;aspect-ratio:4/5}
+.mph img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.mph.none{aspect-ratio:4/5}
+@media(min-width:561px){.mside{width:192px;align-self:flex-start}.mcard{min-height:240px}
+.mbd{padding:18px 24px 12px}.mrole::after{margin-top:10px}.medu{margin:10px 0;gap:3px}.mrow{padding-top:9px}}
+@media(min-width:561px) and (max-width:1100px){.mgrid{grid-template-columns:1fr}}
 </style>
 <script src="news.js"></script>
 <script src="gallery.js"></script>
