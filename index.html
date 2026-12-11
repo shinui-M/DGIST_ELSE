@@ -798,8 +798,25 @@ body.spring #petals{display:block}
 .tabs{flex-wrap:wrap;overflow:visible;gap:6px}
 .tab{padding:9px 16px;font-size:14.5px}
 }
+
+.gt.hasimg::before{display:none}
+.gt>img,.gs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gt.hasimg{cursor:zoom-in}
+.gt.hasimg::after,.gs.hasimg::after{background:linear-gradient(to top,rgba(8,16,24,.78),rgba(8,16,24,.3) 28%,transparent 48%)}
+.gt.hasimg>img{transition:transform .5s}.gt.hasimg:hover>img{transform:scale(1.04)}
+.gt.hasimg>img+*,.gt.hasimg>b,.gt.hasimg>span,.gs.hasimg>b,.gs.hasimg>span{z-index:2;color:#fff}
+.gt.hasimg::after,.gs.hasimg::after{z-index:1}
+.gs>img{object-position:50% 55%}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(8,12,18,.93);display:flex;align-items:center;justify-content:center}
+.lb figure{margin:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 16px}
+.lb figure img{max-width:min(100%,1200px);max-height:calc(100% - 40px);min-height:0;object-fit:contain}
+.lb figcaption{color:#e8eef2;font-size:14px;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
+.lb .lx{top:14px;right:14px}.lb .lp{left:14px;bottom:14px}.lb .ln{right:14px;bottom:14px}
+.nimg{display:block;max-width:min(100%,420px);height:auto;margin:10px 0;border:1px solid var(--line)}
 </style>
 <script src="news.js"></script>
+<script src="gallery.js"></script>
 <script>
 function __main(){
 var D=window.__D||{};
@@ -877,14 +894,12 @@ var ALUMNI=(D.alumni&&D.alumni.length)?D.alumni.map(function(r){return[r.name,r.
 ["Jeongho Park","B.S. Chungnam 2024; M.S. DGIST 2026","—"],
 ["Eunyoung Do","B.S. Chemical Engineering for Energy, Yeungnam University 2024","—"]
 ];
-var GALLERY=(D.gallery&&D.gallery.length)?D.gallery.reduce(function(o,r){(o[r.year_key]=o[r.year_key]||[]).push([r.title,r.caption||""]);return o},{}):{
-"2026":[["2026 추계 전기화학회","KECS"],["2026 졸업식","2026.08.14"],["2026 스승의날","Teacher's Day"],["비슬산 참꽃군락지","2026.04.16"],["2026 벚꽃 놀이 in 달창 저수지","Spring"],["2026 춘계 한국전기화학회","KECS"],["2026 졸업식","2026.02.14"]],
-"2025":[["2025 추계 한국전기화학회","KECS"],["2025 추계 대한화학회","KCS"],["2025 졸업식","2025.08.14"],["2025 대한화학회 분석화학/전기화학 하계 합동 심포지엄","KCS"],["2025 스승의날","Teacher's Day"],["2025 춘계 대한화학회","KCS"],["2025 비슬산","Hiking"],["벚꽃 놀이 in 달창 저수지","Spring"],["2025 졸업식","2025.02.14"]],
-"2024":[["PRiME 2024 @ Hawaii","Conference"],["혜린 언니 졸업식","2024.08.16"],["탁구 대회 상금 회식","Sports"],["2024 DGIST ESE Champion","Table tennis"],["2024 대한화학회 분석화학/전기화학 하계 합동 심포지엄","KCS"],["2024 스승의 날","Teacher's Day"],["비슬산 참꽃군락지","2024.04.18"],["2024 춘계 전기화학회","2024.04.03–05"],["벚꽃 놀이 in 달창 저수지","Spring"],["Bonhyeop Koo's commencement","2024.02.16"],["아시안컵 응원 with 치맥","Event"]],
-"2023":[["2023 추계 한국전기화학회","KECS"],["2023 여름 졸업식","Summer"],["2023 Energy Championship","Table tennis"],["스승의 날, 2023","Teacher's Day"],["2023 비슬산 참꽃군락지","Spring"],["2023 비슬산 등산","Spring"],["2023 춘계 한국전기화학회","KECS"],["2023 달창저수지 벚꽃놀이","Spring"],["졸업식","2023.02"]],
-"2022":[["World Cup Night, Qatar 2022","Event"],["8th WASEDA-DGIST Workshop on Electrochemistry","Workshop"],["2022 추계 한국전기화학회","KECS"],["After work: sports day with ESE labs","Sports"],["2022 Teacher's day","Teacher's Day"],["2022 비슬산","Hiking"],["2022 춘계 전기화학회","KECS"],["2022년 달창저수지","Spring"]],
-"2017–2020":[["2020 ELSE homecoming day","2020"],["2020년 스승의 날","2020"],["2019 가을 전기화학회 학술발표회","2019"],["ELSE 단체사진","2019"],["무창포 해수욕장","2019"],["2019 스승의날","2019"],["2019 비슬산 등산","2019"],["2019 춘계 전기화학회","2019"],["2019 DGIST commencement","2019"],["2018 한국 전기화학회","2018"],["2018 summer internship","2018"],["2018 teacher's day","2018"],["2018 비슬산 산행","2018"],["2017 비슬산 산행","2017"],["Merry Christmas!","Holiday"]]
-};
+/* 사진 포함 목록은 gallery.js, DB에 새로 추가한 행(id 59 초과)은 해당 연도 맨 앞에 표시 */
+var GALLERY=(function(){
+  var o={};(window.GALLERY_ARCHIVE||[]).forEach(function(r){(o[r[0]]=o[r[0]]||[]).push([r[1],r[2],r[3],r[4]])});
+  (D.gallery||[]).filter(function(r){return r.id>59}).reverse().forEach(function(r){(o[r.year_key]=o[r.year_key]||[]).unshift([r.title,r.caption||"","",0])});
+  return o;
+})();
 var KIND={paper:"Paper",award:"Award",welcome:"Welcome",alumni:"Alumni"};
 
 /* ---------- news ---------- */
@@ -899,6 +914,8 @@ function newsItem(n){
     li.className="has";li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-expanded","false");
     var box=document.createElement("div");box.className="nd";var inner=document.createElement("div");box.appendChild(inner);
     n[3].split("\n").forEach(function(line){
+      var m=line.match(/^\[img:([\w\/.-]+)\]$/);
+      if(m){var im=new Image();im.loading="lazy";im.alt=n[2];im.src=m[1];im.className="nimg";inner.appendChild(im);return}
       var p=document.createElement("p");
       line.split(/(https?:\/\/\S+)/).forEach(function(part){
         if(/^https?:\/\//.test(part)){var a=document.createElement("a");a.href=part;a.target="_blank";a.rel="noopener";a.textContent=part;p.appendChild(a)}
@@ -963,10 +980,12 @@ function tilt(el,max){
   el.addEventListener("pointerleave",function(){el.style.transform=""});
 }
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+var PHOTOS={"Jiyun Jeon": "photos/jiyun-jeon.jpg", "Sewon Eom": "photos/sewon-eom.jpg", "Yaejin Kim": "photos/yaejin-kim.jpg", "Ghun Kim": "photos/ghun-kim.jpg", "Eunjung Jang": "photos/eunjung-jang.jpg", "Bongwoo Kwon": "photos/bongwoo-kwon.jpg", "Minsoo Park": "photos/minsoo-park.jpg", "Yechan Kim": "photos/yechan-kim.jpg", "Yeongchan Kim": "photos/yeongchan-kim.jpg", "Sunah Lee": "photos/sunah-lee.jpg", "Dogyun Kim": "photos/dogyun-kim.jpg", "Myeongjae Kim": "photos/myeongjae-kim.jpg", "Heeseo Song": "photos/heeseo-song.jpg", "Seunghyeon Lee": "photos/seunghyeon-lee.jpg", "Shinui Moon": "photos/shinui-moon.jpg", "Injun Jung": "photos/injun-jung.jpg"};
 function personCard(s,i){
   /* s = [영문이름, 과정, 이메일, 사진, 한글이름, 학력(줄바꿈 또는 ; 구분)] */
   var c=el("article","mcard"),t=/candidate|Integrated|Combined|M\.S\.|Ph\.D\./.test(s[1])&&!/Postdoc/i.test(s[1])?TYPES[typeOf(s[1])]:TYPES.phd;
   c.style.setProperty("--c",t.c);c.style.setProperty("--g",t.g);c.style.animationDelay=(i*45)+"ms";
+  s=s.slice();s[3]=s[3]||PHOTOS[s[0]];
   var side=el("div","mside"),ph=el("div","mph"),im=el("img");
   if(s[3]){im.src=s[3];im.alt=s[0]}else{ph.className+=" none";ph.appendChild(el("span","",s[0].split(" ").map(function(w){return w[0]}).join("").slice(0,2)))}
   if(s[3]){im.loading="lazy";ph.appendChild(im)}
@@ -1071,8 +1090,28 @@ function renderGallery(y){
     d.style.setProperty("--g","linear-gradient(135deg,hsl("+h+",70%,84%),hsl("+(h+40)+",70%,93%))");
     var b=document.createElement("b");b.textContent=g[0];
     var s=document.createElement("span");s.textContent=g[1];
-    d.append(b,s);gg.appendChild(d);
+    d.append(b,s);
+    if(g[2]){
+      var im=new Image();im.loading="lazy";im.alt=g[0];im.src="gallery/t/"+g[2]+".jpg";d.prepend(im);d.className+=" hasimg";
+      d.tabIndex=0;d.setAttribute("role","button");
+      d.onclick=function(){openLb(y,i)};
+      d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(y,i)}};
+    }
+    gg.appendChild(d);
   });
+}
+/* 크게 보기 */
+function openLb(y,i){
+  var list=GALLERY[y].filter(function(g){return g[2]}),n=list.indexOf(GALLERY[y][i]),back=document.activeElement;
+  var o=document.createElement("div");o.className="lb";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.tabIndex=-1;
+  var f=document.createElement("figure"),im=new Image(),cap=document.createElement("figcaption");f.append(im,cap);
+  function btn(c,t,l,fn){var b=document.createElement("button");b.type="button";b.className=c;b.textContent=t;b.setAttribute("aria-label",l);b.onclick=function(e){e.stopPropagation();fn()};o.appendChild(b)}
+  function show(k){n=(k+list.length)%list.length;im.src="gallery/"+list[n][2]+".jpg";im.alt=list[n][0];cap.textContent=list[n][0]+" · "+list[n][1]}
+  function close(){document.removeEventListener("keydown",key);o.remove();document.body.style.overflow="";if(back)back.focus()}
+  function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(n-1);else if(e.key==="ArrowRight")show(n+1)}
+  o.appendChild(f);btn("lx","×","닫기",close);btn("lp","‹","이전 사진",function(){show(n-1)});btn("ln","›","다음 사진",function(){show(n+1)});
+  o.onclick=function(e){if(e.target===o||e.target===f)close()};
+  document.addEventListener("keydown",key);document.body.appendChild(o);document.body.style.overflow="hidden";show(n);o.focus();
 }
 GKEYS.forEach(function(y,i){
   var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=y.replace(/^(\d{4})–\d{2}(\d{2})$/,function(m,a,b2){return "20"+b2+"–"+a.slice(2)});b.setAttribute("aria-pressed",i===0);
@@ -1084,14 +1123,16 @@ renderGallery(GKEYS[0]);
 (function(){
   var sl=document.getElementById("gslides"),dt=document.getElementById("gdots"),box=document.getElementById("gshow"),all=[];
   GKEYS.forEach(function(y){GALLERY[y].forEach(function(g){all.push(g)})});
-  all=all.slice(0,8);var cur=0,timer=null;
+  all=all.filter(function(g){return g[3]}).slice(0,8);var cur=0,timer=null;
   all.forEach(function(g,n){
     var d=document.createElement("div");d.className="gs";
     var h=190+(hue(g[0])%60);
     d.style.setProperty("--g","linear-gradient(135deg,hsl("+h+",70%,82%),hsl("+(h+40)+",70%,93%))");
     var b=document.createElement("b");b.textContent=g[0];
     var s=document.createElement("span");s.textContent=g[1];
-    d.append(b,s);sl.appendChild(d);
+    d.append(b,s);
+    var im=new Image();if(n)im.loading="lazy";im.alt=g[0];im.src="gallery/"+g[2]+".jpg";d.prepend(im);d.className+=" hasimg";
+    sl.appendChild(d);
     var k=document.createElement("button");k.type="button";k.setAttribute("aria-label",(n+1)+"번째 사진");
     k.onclick=function(){go(n);start()};dt.appendChild(k);
   });

@@ -182,6 +182,7 @@ Title: Dynamic Ionic Transport Actuated by Nanospinbar-dispersed Colloidal Elect
 Authors: Minhong Lim, Suhwan Kim, Junsik Kang, Dahee Jin, Hyeongguk An, Hyuntae Lee, Joonam Park, Hochun Lee*, Yong Min Lee*, Hongkyung Lee*
 *Co-corresponding authors
 This paper is selected as a cover of the journal!
+[img:news/paper76.jpg]
 @@2022.05.03|p|The 75th paper has been accepted in Energy Storage Materials (IF: 16.42)!
 Title: Malonatophosphate as an SEI- and CEI-forming additive that outperforms malonatoborate for thermally robust lithium-ion batteries
 Authors: Jongwon Park, Doh Hee Park, Soohyun Go, Dae-hyun Nam Jihun Oh, Young-Kyu Han* and Hochun Lee*
@@ -198,6 +199,7 @@ Title: Dynamic Water Promotes Lithium-Ion Transport in Super-concentrated and Eu
 Author: Kim, jungyu¹; Koo, Bonhyeop¹; Lim, JoonHyung; Jeon, Jonggu; Lim, Chaiho; Lee, Hochun*; Kwak, Kyungwon*; Cho, Minhaeng*
 ¹: Co-first authors, *: Co-corresponding authors
 Article: https://pubs.acs.org/doi/full/10.1021/acsenergylett.1c02012
+[img:news/paper73.jpg]
 @@2021.11.08|p|The 72nd paper has been accepted in Applied Nanoscience!
 Title: Synthesis, Properties and Electrochemical Characteristics of SiNPs/CNT/rGO Composite Films for the Anode Material of Li ion Batteries
 Author: Eunhee Noh, Ruye Cong, Jin-Yeong Choi, Yura Hyun, Hyun-Ho Park, Minsang Jo, Hochun Lee, Chang-Seop Lee*
@@ -207,6 +209,7 @@ Our recent review paper, "Physicochemical nature of polarization components limi
 Understanding the electrochemical polarization in lithium-ion batteries will make them more efficient.
 Scilight: https://aip.scitation.org/doi/10.1063/10.0007245
 Article: https://aip.scitation.org/doi/10.1063/5.0068493
+[img:news/scilight.jpg]
 @@2021.10.16|p|The 71st paper is published in Chemical Physics Reviews!
 Title: Physicochemical nature of polarization components limiting the fast operation of Li-ion batteries
 Author: Junsik Kang, Bonhyeop Koo, Seokbum Kang, Hochun Lee*
