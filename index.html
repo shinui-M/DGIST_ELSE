@@ -150,7 +150,7 @@ section.s{padding:120px 0;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.pub{grid-template-columns:1fr}.bc.a,.bc.d{grid-column:span 6}.bc.b,.bc.c{grid-column:span 3}}
 @media(max-width:560px){.bc.b,.bc.c{grid-column:span 6}.bc{min-height:200px}}
 </style>
-<section class="s pg hs" data-pg="top">
+<section class="s pg hs hs1" data-pg="top">
   <div class="wrap">
     <div class="head"><div><span class="mono idx">Research</span><h2>Exploring secret<br>of electrochemistry</h2></div><a class="more-link" href="#research">View research →</a></div>
     <div id="hres"></div>
@@ -861,6 +861,11 @@ body.spring .hero{--veil:253,247,249}
 .hero .gdots{right:10px;bottom:10px;gap:4px}
 .hero .gdots button{width:6px;height:6px}
 .hero .gdots button[aria-current="true"]{width:16px}
+}
+/* 휴대폰: 버튼 아래 여백 축소 */
+@media(max-width:560px){
+.hero{padding-bottom:20px}
+section.s.hs1{padding-top:32px}
 }
 /* 휴대폰: 사진을 카드 위에 꽉 채움(잘림·여백 없음) */
 @media(max-width:560px){
