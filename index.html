@@ -862,6 +862,12 @@ body.spring .hero{--veil:253,247,249}
 .hero .gdots button{width:6px;height:6px}
 .hero .gdots button[aria-current="true"]{width:16px}
 }
+/* 상단 배너: 좁은 화면에서도 둥근 테두리가 온전히 보이게 */
+@media(max-width:1140px){.nav .wrap{margin-left:10px;margin-right:10px}}
+@media(max-width:560px){
+.nav .wrap{padding:0 14px 0 18px;gap:10px}
+.menu{min-width:0;padding-right:24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+}
 /* 휴대폰: 버튼 아래 여백 축소 */
 @media(max-width:560px){
 .hero{padding-bottom:20px}
