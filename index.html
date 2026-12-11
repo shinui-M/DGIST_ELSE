@@ -862,6 +862,9 @@ body.spring .hero{--veil:253,247,249}
 .hero .gdots button{width:6px;height:6px}
 .hero .gdots button[aria-current="true"]{width:16px}
 }
+/* 좌우 흔들림 방지: 가로 이동·튕김 차단(메뉴 등 내부 가로 스크롤은 유지) */
+html,body{overflow-x:hidden;overscroll-behavior-x:none}
+@supports(overflow:clip){html,body{overflow-x:clip}}
 /* 상단 배너: 좁은 화면에서도 둥근 테두리가 온전히 보이게 */
 @media(max-width:1140px){.nav .wrap{margin-left:10px;margin-right:10px}}
 @media(max-width:560px){
