@@ -1525,6 +1525,13 @@ html.dark .faff img{mix-blend-mode:normal}
 .mi:has(:focus-visible) .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
 html.dark .mi .dd{background:rgba(18,33,43,.55);border-color:var(--line)}
 }
+/* ---- 페이지 안 세부 메뉴: 밑줄 탭 ---- */
+.subnav,.tabs{display:flex;gap:22px;padding:0;border-bottom:1px solid var(--line)}
+.subnav a,.tab,.subnav a:hover,.tab:hover,body .subnav a.on,body .tab[aria-selected="true"]{background:none;border-radius:0;padding:9px 0;font-size:15px;font-weight:500;color:var(--mute)}
+.subnav a:hover,.tab:hover{color:var(--ink)}
+body .subnav a.on,body .tab[aria-selected="true"]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+.tab:active{transform:none}
+.tab .rip{display:none}
 </style>
 <script>
 (function(){
