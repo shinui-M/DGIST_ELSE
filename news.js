@@ -1,6 +1,8 @@
 /* 연구실 뉴스 보관본 (원본: 이전 Wix 홈페이지, 2026-12-11 기준)
    형식: @@날짜|종류(p 논문, a 수상, w 환영, l 동문)|제목, 다음 줄부터 세부 내용 */
 window.NEWS_ARCHIVE_TEXT = String.raw`
+@@2026.12.28|a|Yaejin Kim won 'Excellent Student Presentation award' in fall meeting of KECS (2026)
+Title: Wide-Temperature Sulfone-Based Crystallinity Gap Electrolytes for High-Voltage Lithium Metal Batteries
 @@2026.12.09|p|The 108th paper has been accepted in Advanced Energy Materials!
 I.F: 25.5
 Title: Wide-Temperature Sulfone-Based Crystallinity Gap Electrolytes for High-Voltage Lithium Metal Batteries
