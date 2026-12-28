@@ -344,6 +344,13 @@ td:last-child{color:var(--ion)}
 .agrid .now{font-size:13.5px;font-weight:600;color:var(--ion);line-height:1.45}
 .agrid .deg{margin-top:4px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--mute)}
 .agrid .deg span{display:block}
+.agrid .deg span+span{margin-top:6px}
+.agrid .deg i{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.agrid .deg em{display:block;font-style:normal;line-height:1.5}
+.agrid .honor{font-size:11.5px;font-weight:600;color:var(--mute)}
+.agrid .mail{margin-top:auto;padding-top:8px;font-size:11.5px;color:var(--mute);text-decoration:none}
+.agrid .mail:hover{color:var(--ion);text-decoration:underline}
+@media(min-width:961px){.agrid{grid-template-columns:repeat(4,minmax(0,1fr))}.agrid li{flex-direction:column;min-height:0}.agrid .aph{width:100%;aspect-ratio:4/5}.agrid .aph img{object-position:50% 15%}}
 .agrid .none{grid-column:1/-1;min-height:0;padding:18px 20px;color:var(--mute)}
 .aph{position:relative;flex:none;width:102px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--mute)}
 .aph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
@@ -970,45 +977,45 @@ var STUDENTS=(D.students&&D.students.length)?D.students.map(function(r){return[r
 ["Seunghyeon Lee","Integrated M.S. & Ph.D.","lsh2003728@dgist.ac.kr","","이승현","B.S. School of Undergraduate Studies, DGIST (2026)"],
 ["Shinui Moon","M.S. candidate","sumoon@dgist.ac.kr","","문신의","B.S. Chemical Engineering for Energy, Yeungnam University (2026)"]
 ];
-var ALUMNI=(D.alumni&&D.alumni.length)?D.alumni.map(function(r){return[r.name,r.degree||"",r.affiliation||""]}):[
-["Joonwoo Bae","B.S./M.S. Applied Chemistry, Kumoh 2009/2011","Hyundai Heavy Industries"],
-["Minyoung Lee","B.S./M.S. Applied Chemistry, Kumoh 2009/2011","Samsung SDI"],
-["Sunha Lee","B.S./M.S. Applied Chemistry, Kumoh 2010/2012","Patent attorney staff"],
-["Hwayoung Son","B.S./M.S. Applied Chemistry, Kumoh 2010/2012","L&F"],
-["Seunghoon Yeo","B.S./M.S. Applied Chemistry, Kumoh 2010/2012","TORAY"],
-["Junmin Lee","B.S. Physics, Yeungnam 2006; M.S. DGIST 2013","BASF Electronic Materials R&D Center Asia"],
-["Hyunjin Kim","B.S./M.S. Chemistry, Incheon 2010/2012; Post-M.S. DGIST 2014","Nesscap"],
-["Eunyoung Kim","B.S. Chemistry and Bio Engineering, Gachon 2010; M.S. DGIST 2012","LG Energy Solution"],
-["Sungmo Choi","B.S. Chemical Engineering, Chungnam 2013; M.S. DGIST 2015","Korea Institute of Patent Information"],
-["Jungsoo Son","B.S. Chemistry, Incheon 2013; M.S. DGIST 2015","L&F"],
-["Yesul Nam","B.S. Industrial Chemistry, Sangmyung 2015; M.S. DGIST 2017","SK Innovation"],
-["BumKoon Lee","B.S. Chemical Engineering, Konkuk 2015; M.S. DGIST 2017","LG Energy Solution"],
-["Hyunji Kim","B.S. Polymer Engineering, Kumoh 2015; M.S. DGIST 2017","KEIT"],
-["ByungSun Kang","B.S. Chemistry, Seoul Nat'l Univ. of Sci. & Tech. 2015; M.S. DGIST 2018","SK Innovation"],
-["Sungjin Kang","B.S. Materials Science, Kyungpook 2002; M.S./Ph.D. DGIST 2014/2018","LG Energy Solution"],
-["Sunghyo Park","B.S. Chemistry, Kyungpook 2011; Ph.D. DGIST 2018","LG Energy Solution"],
-["Donghui Kim","B.S. Chemistry, KAIST 2010; M.S./Ph.D. DGIST 2013/2019","LG Energy Solution"],
-["Sunwook Hwang","B.S. Kyungpook 2010; M.S. DGIST 2013; Ph.D. DGIST 2019","LG Energy Solution"],
-["Kyunggu Kim","B.S. Kumoh 2012; M.S. DGIST 2014; Ph.D. DGIST 2019","LG Chem"],
-["Kisung Park","B.S. Kumoh 2012; M.S. DGIST 2014; Ph.D. DGIST 2020","SK On"],
-["Hyejin Lee","B.S. Physics, Konkuk 2013; M.S. DGIST 2016; Ph.D. DGIST 2021","LG Energy Solution"],
-["Yoonseok Ko","B.S. Konkuk 2020; M.S. DGIST 2022","LG Energy Solution"],
-["Dohee Park","B.S. KOREATECH 2020; M.S. DGIST 2022","Umicore"],
-["Sukhyung Lee","B.S. Chungnam 2017; Ph.D. DGIST 2023","LG Energy Solution"],
-["Minsang Jo","B.S./M.S. Sejong 2016/2018; Ph.D. DGIST 2023","Enchem"],
-["Jongwon Park","B.S./M.S. KOREATECH 2017/2019; Ph.D. DGIST 2023","LG Energy Solution"],
-["Young-Hwa Choi","B.S. Chonnam 2015; M.S./Ph.D. Chonnam 2018/2023; postdoc ELSE 2023–2024","Hansol Chemical"],
-["Hyerin Park","B.S. Kyung Hee 2022; M.S. DGIST 2024","Donghwa Electrolyte"],
-["Bonhyeop Koo","B.S. DGIST 2019; Ph.D. DGIST 2024; postdoc ELSE 2024–2025","LG Energy Solution"],
-["SeokBum Kang","B.S. DGIST 2019; Ph.D. DGIST 2025","LG Energy Solution"],
-["Doan Kang","B.S. Sejong 2023; M.S. DGIST 2025","LG Energy Solution"],
-["Yewon Park","B.S. Soongsil 2023; M.S. DGIST 2025","LG Energy Solution"],
-["Junsik Kang","B.S. DGIST 2020; Ph.D. DGIST 2025","University of Oxford (postdoc)"],
-["Haejin Jo","B.S. DGIST 2023; M.S. DGIST 2025","KRICT"],
-["Chang-eui Yang","B.S. DGIST 2018; Ph.D. DGIST 2025; postdoc ELSE 2025–2026","LG Energy Solution"],
-["Cheolhee Han","B.S. DGIST 2019; Ph.D. DGIST 2025; postdoc ELSE 2025–2026","Samsung SDI"],
-["Jeongho Park","B.S. Chungnam 2024; M.S. DGIST 2026","—"],
-["Eunyoung Do","B.S. Chemical Engineering for Energy, Yeungnam University 2024","—"]
+var ALUMNI=(D.alumni&&D.alumni.length)?D.alumni.map(function(r){return[r.name,r.degree||"",r.affiliation||"",r.email||"",r.honor||""]}):[
+["Joonwoo Bae", "B.S./M.S. Applied Chemistry, Kumoh National Institute of Technology (2009/2011)", "Hyundai Heavy Industries", "", ""],
+["Minyoung Lee", "B.S./M.S. Applied Chemistry, Kumoh National Institute of Technology (2009/2011)", "Samsung SDI", "", ""],
+["Sunha Lee", "B.S./M.S. Applied Chemistry, Kumoh National Institute of Technology (2010/2012)", "Patent attorney staff", "", ""],
+["Hwayoung Son", "B.S./M.S. Applied Chemistry, Kumoh National Institute of Technology (2010/2012)", "L&F", "", ""],
+["Seunghoon Yeo", "B.S./M.S. Applied Chemistry, Kumoh National Institute of Technology (2010/2012)", "TORAY", "", ""],
+["Junmin Lee", "B.S. Physics, Yeungnam University (2006); M.S. DGIST (2013)", "BASF Electronic Materials R&D Center Asia", "", ""],
+["Hyunjin Kim", "B.S./M.S. Chemistry, Incheon National University (2010/2012); Post-M.S. DGIST (2014)", "Nesscap", "", ""],
+["Eunyoung Kim", "B.S. Chemistry and Bio Engineering, Gachon University (2010); M.S. DGIST (2012)", "LG Energy Solution", "", ""],
+["Sungmo Choi", "B.S. Chemical Engineering, Chungnam National University (2013); M.S. DGIST (2015)", "Korea Institute of Patent Information", "", ""],
+["Jungsoo Son", "B.S. Chemistry, Incheon National University (2013); M.S. DGIST (2015)", "L&F", "", ""],
+["Yesul Nam", "B.S. Industrial Chemistry, Sangmyung University (2015); M.S. DGIST (2017)", "SK Innovation", "", ""],
+["BumKoon Lee", "B.S. Chemical Engineering, Konkuk University (2015); M.S. DGIST (2017)", "LG Energy Solution", "", ""],
+["Hyunji Kim", "B.S. Polymer Engineering, Kumoh National Institute of Technology (2015); M.S. DGIST (2017)", "KEIT", "", ""],
+["ByungSun Kang", "B.S. Chemistry, Seoul National University of Science and Technology (2015); M.S. DGIST (2018)", "SK Innovation", "", ""],
+["Sungjin Kang", "B.S. Materials Science and Metallurgical Engineering, Kyungpook National University (2002); M.S./Ph.D. DGIST (2014/2018)", "LG Energy Solution", "", ""],
+["Sunghyo Park", "B.S. Chemistry, Kyungpook National University (2011); Ph.D. DGIST (2018.08)", "LG Energy Solution", "", ""],
+["Donghui Kim", "B.S. Chemistry, KAIST (2010); M.S./Ph.D. DGIST (2013/2019)", "LG Energy Solution", "", ""],
+["Sunwook Hwang", "B.S. Electronics and Electrical Engineering, Kyungpook National University (2010); M.S. Energy Systems Engineering, DGIST (2013); Ph.D. Energy Science and Engineering, DGIST (2019)", "LG Energy Solution", "swhwang@dgist.ac.kr", ""],
+["Kyunggu Kim", "B.S. Advanced Materials and System Engineering, Kumoh National Institute of Technology (2012); M.S. Energy Systems Engineering, DGIST (2014); Ph.D. Energy Science and Engineering, DGIST (2019)", "LG Chem", "kgkim@dgist.ac.kr", ""],
+["Kisung Park", "B.S. Electronic Engineering, Kumoh National Institute of Technology (2012); M.S. Energy Systems Engineering, DGIST (2014); Ph.D. Energy Science and Engineering, DGIST (2020)", "SK On", "ee@dgist.ac.kr", ""],
+["Hyejin Lee", "B.S. Physics, Konkuk University (2013); M.S. Energy Systems Engineering, DGIST (2016); Ph.D. Energy Science and Engineering, DGIST (2021)", "LG Energy Solution", "skaks48@dgist.ac.kr", ""],
+["Yoonseok Ko", "B.S. Materials Chemistry and Engineering, Konkuk University (2020); M.S. Energy Science and Engineering, DGIST (2022)", "LG Energy Solution", "ysko317@dgist.ac.kr", ""],
+["Dohee Park", "B.S. Applied Chemical Engineering, KOREATECH (2020); M.S. Energy Science and Engineering, DGIST (2022)", "Umicore", "pdh10427@dgist.ac.kr", ""],
+["Sukhyung Lee", "B.S. Chemical Engineering, Chungnam National University (2017); Ph.D. Energy System Engineering, DGIST (2023)", "LG Energy Solution", "hodoomaroo@dgist.ac.kr", ""],
+["Minsang Jo", "B.S./M.S. Energy and Mineral Resources Engineering, Sejong University (2016/2018); Ph.D. Energy System Engineering, DGIST (2023)", "Enchem", "alstkdwh@dgist.ac.kr", ""],
+["Jongwon Park", "B.S./M.S. Applied Chemical Engineering, KOREATECH (2017/2019); Ph.D. Energy System Engineering, DGIST (2023)", "LG Energy Solution", "qkrwhddnjs92@dgist.ac.kr", ""],
+["Young-Hwa Choi", "B.S. Chemistry, Chonnam National University (2015); M.S./Ph.D. Chemistry, Chonnam National University (2018/2023); Postdoc ELSE, DGIST (2023.04–2024.02)", "Hansol Chemical", "yh.38choi@dgist.ac.kr", ""],
+["Hyerin Park", "B.S. Chemical Engineering and Applied Chemistry, Kyung Hee University (2022); M.S. Energy Science and Engineering, DGIST (2024)", "Donghwa Electrolyte", "blake0914@dgist.ac.kr", ""],
+["Bonhyeop Koo", "B.S. School of Undergraduate Studies, DGIST (2019); Ph.D. Energy Science and Engineering, DGIST (2024); Postdoc ELSE, DGIST (2024.02–2025.02)", "LG Energy Solution", "kcu99@dgist.ac.kr", ""],
+["SeokBum Kang", "B.S. School of Undergraduate Studies, DGIST (2019); Ph.D. Energy Science and Engineering, DGIST (2025)", "LG Energy Solution", "gang2950@dgist.ac.kr", ""],
+["Doan Kang", "B.S. Chemistry, Sejong University (2023); M.S. Energy Science and Engineering, DGIST (2025)", "LG Energy Solution", "kdw3600@dgist.ac.kr", ""],
+["Yewon Park", "B.S. Chemical Engineering, Soongsil University (2023); M.S. Energy Science and Engineering, DGIST (2025)", "LG Energy Solution", "pyw2204@dgist.ac.kr", ""],
+["Junsik Kang", "B.S. School of Undergraduate Studies, DGIST (2020); Ph.D. Energy Science and Engineering, DGIST (2025)", "University of Oxford (postdoc)", "kjunchic@dgist.ac.kr", "DGIST Presidential Fellowship (총장 장학생)"],
+["Haejin Jo", "B.S. School of Undergraduate Studies, DGIST (2023); M.S. Energy Science and Engineering, DGIST (2025)", "KRICT", "jhj4167@dgist.ac.kr", ""],
+["Chang-eui Yang", "B.S. School of Undergraduate Studies, DGIST (2018); Ph.D. Energy Science and Engineering, DGIST (2025); Postdoc ELSE, DGIST (2025.02–2026.02)", "LG Energy Solution", "didckddml1@dgist.ac.kr", ""],
+["Cheolhee Han", "B.S. School of Undergraduate Studies, DGIST (2019); Ph.D. Energy Science and Engineering, DGIST (2025); Postdoc ELSE, DGIST (2025.02–2026.02)", "Samsung SDI", "hch0124@dgist.ac.kr", ""],
+["Jeongho Park", "B.S. School of Materials Science and Engineering, Chungnam National University (2024); M.S. Energy Science and Engineering, DGIST (2026)", "—", "parkjh0819@dgist.ac.kr", ""],
+["Eunyoung Do", "B.S. Chemical Engineering for Energy, Yeungnam University (2024)", "—", "", ""]
 ];
 /* 사진 포함 목록은 gallery.js, DB에 새로 추가한 행(id 59 초과)은 해당 연도 맨 앞에 표시 */
 var GALLERY=(function(){
@@ -1150,7 +1157,12 @@ function renderAlumni(){
     else ph.appendChild(el("span","",a[0].split(" ").map(function(w){return w[0]}).join("").slice(0,2)));
     bd.appendChild(el("b","",a[0]));
     if(a[2]&&a[2]!=="—")bd.appendChild(el("span","now",a[2]));
-    if(a[1]){var d=el("div","deg");a[1].split(";").forEach(function(x){d.appendChild(el("span","",x.trim()))});bd.appendChild(d)}
+    if(a[4])bd.appendChild(el("span","honor",a[4]));
+    if(a[1]){var d=el("div","deg");a[1].split(";").forEach(function(x){
+      var t=x.trim(),m=t.match(/^(B\.S\.\/M\.S\.|M\.S\.\/Ph\.D\.|B\.S\.|M\.S\.|Ph\.D\.|Post-M\.S\.|Postdoc) (.*)$/),r=el("span");
+      if(m){r.append(el("i","",m[1]),el("em","",m[2]))}else r.textContent=t;
+      d.appendChild(r)});bd.appendChild(d)}
+    if(a[3]){var ml=el("a","mail",a[3]);ml.href="mailto:"+a[3];bd.appendChild(ml)}
     li.append(ph,bd);
     ab.appendChild(li);
   });
